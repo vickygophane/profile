@@ -1,1 +1,598 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Photography — Vikram Gophane</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050507;
+            --surface: #0e0e12;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(232, 201, 138, 0.45);
+            --text: #fafafa;
+            --muted: #a1a1aa;
+            --dim: #71717a;
+            --gold: #e8c98a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle Ambient Light */
+        .ambient {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1000px;
+            height: 460px;
+            background: radial-gradient(ellipse at center, rgba(232, 201, 138, 0.12), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            animation: breathe 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* Minimal Sticky Topbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(5, 5, 7, 0.8);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: color 0.2s ease, gap 0.2s ease;
+        }
+        .back-link:hover { color: var(--gold); gap: 12px; }
+
+        .nav-brand {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .ig-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .ig-btn:hover {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+            border-color: transparent;
+        }
+
+        /* Editorial Hero */
+        .hero {
+            padding: 64px 0 42px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.74rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.06;
+            margin-bottom: 14px;
+            background: linear-gradient(180deg, #ffffff 30%, #c8c8d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            max-width: 580px;
+            margin: 0 auto 30px;
+            font-size: 0.98rem;
+        }
+
+        /* Filter Tabs */
+        .filters {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 6px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .filter-btn {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .filter-btn:hover { color: var(--text); }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #f3dcab, #c49b4e);
+            color: #090806;
+            box-shadow: 0 4px 16px rgba(232, 201, 138, 0.25);
+        }
+
+        /* Status message */
+        .status-msg {
+            text-align: center;
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.85rem;
+            padding: 40px 20px;
+        }
+
+        /* Masonry Gallery */
+        .gallery-wrap {
+            padding: 20px 0 80px;
+        }
+
+        .gallery {
+            columns: 3 280px;
+            column-gap: 18px;
+        }
+
+        .photo-card {
+            position: relative;
+            break-inside: avoid;
+            margin-bottom: 18px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            cursor: zoom-in;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .photo-card.hidden {
+            display: none;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, 0.88) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.28s ease;
+        }
+
+        .photo-card:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        .photo-cat {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+            margin-bottom: 3px;
+        }
+
+        .photo-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .photo-meta {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* Full-Screen Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.94);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+            animation: lbIn 0.22s ease;
+        }
+
+        @keyframes lbIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lb-content {
+            max-width: 960px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .lb-content img {
+            max-width: 100%;
+            max-height: 76vh;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .lb-caption {
+            margin-top: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .lb-sub {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.76rem;
+            color: var(--gold);
+            margin-top: 3px;
+        }
+
+        .lb-close, .lb-nav {
+            position: fixed;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(16, 16, 20, 0.85);
+            color: #fff;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .lb-close:hover, .lb-nav:hover {
+            background: var(--gold);
+            color: #090806;
+            border-color: var(--gold);
+        }
+
+        .lb-close { top: 20px; right: 20px; }
+        .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+        /* Footer */
+        footer {
+            padding: 28px 0 44px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: var(--dim);
+        }
+
+        @media (max-width: 640px) {
+            .nav-brand { display: none; }
+            .hero { padding: 44px 0 28px; }
+            .photo-overlay { opacity: 1; }
+            .lb-nav { bottom: 24px; top: auto; transform: none; }
+            .lb-prev { left: calc(50% - 56px); }
+            .lb-next { right: calc(50% - 56px); }
+            footer { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav">
+            <a href="../index.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i> Portfolio
+            </a>
+            <span class="nav-brand">Vikram Gophane · Visuals</span>
+            <a href="https://www.instagram.com/vicky.gophane/" target="_blank" rel="noopener noreferrer" class="ig-btn">
+                <i class="fa-brands fa-instagram"></i> @vicky.gophane
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Editorial Hero -->
+        <section class="hero">
+            <div class="eyebrow">Selected Frames · 2026</div>
+            <h1>Through My Lens</h1>
+            <p class="subtitle">
+                A curated collection of food, sunsets, street moments, greenery, and rain captured by Vikram Gophane.
+            </p>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="food">Food</button>
+                <button class="filter-btn" data-filter="sun">Sun</button>
+                <button class="filter-btn" data-filter="street">Street</button>
+                <button class="filter-btn" data-filter="greenery">Greenery</button>
+                <button class="filter-btn" data-filter="rain">Rain</button>
+            </div>
+        </section>
+
+        <!-- Masonry Gallery (Auto-loaded from Cloudinary) -->
+        <section class="gallery-wrap">
+            <div id="status" class="status-msg">Loading gallery...</div>
+            <div class="gallery" id="gallery"></div>
+        </section>
+
+        <footer>
+            <span>© 2026 Vikram Gophane · Photography</span>
+            <span>Shot &amp; Edited in Pune, India</span>
+        </footer>
+    </main>
+
+    <!-- Full-Screen Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lb-close" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="lb-content">
+            <img id="lbImg" src="" alt="">
+            <div class="lb-caption" id="lbTitle"></div>
+            <div class="lb-sub" id="lbMeta"></div>
+        </div>
+        <button class="lb-nav lb-next" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        const CLOUD_NAME = "z4wasqzi";
+        // Tag photos in Cloudinary with any of these:
+        const CATEGORY_TAGS = ["food", "sun", "street", "greenery", "greenary", "rain", "portfolio"];
+
+        const gallery = document.getElementById("gallery");
+        const statusEl = document.getElementById("status");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const lightbox = document.getElementById("lightbox");
+        const lbImg = document.getElementById("lbImg");
+        const lbTitle = document.getElementById("lbTitle");
+        const lbMeta = document.getElementById("lbMeta");
+
+        let cards = [];
+        let currentIndex = 0;
+
+        function normalizeCategory(tag) {
+            return tag === "greenary" ? "greenery" : tag;
+        }
+
+        function visibleCards() {
+            return cards.filter((c) => !c.classList.contains("hidden"));
+        }
+
+        function openLightbox(index) {
+            const list = visibleCards();
+            if (!list.length) return;
+            currentIndex = (index + list.length) % list.length;
+            const card = list[currentIndex];
+            lbImg.src = card.dataset.full;
+            lbTitle.textContent = card.dataset.title;
+            lbMeta.textContent = card.dataset.meta;
+            lightbox.classList.add("open");
+            lightbox.setAttribute("aria-hidden", "false");
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+            lightbox.setAttribute("aria-hidden", "true");
+        }
+
+        // Category Filtering
+        filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                const filter = btn.dataset.filter;
+                let shownCount = 0;
+
+                cards.forEach((card) => {
+                    const show = filter === "all" || card.dataset.category === filter;
+                    card.classList.toggle("hidden", !show);
+                    if (show) shownCount++;
+                });
+
+                if (shownCount === 0 && cards.length > 0) {
+                    statusEl.style.display = "block";
+                    statusEl.textContent = `No photos tagged "${filter}" yet.`;
+                } else if (cards.length > 0) {
+                    statusEl.style.display = "none";
+                }
+            });
+        });
+
+        // Load Photos Automatically from Cloudinary (All Categories)
+        async function loadPhotos() {
+            try {
+                const seen = new Set();
+                const allItems = [];
+
+                const results = await Promise.allSettled(
+                    CATEGORY_TAGS.map((tag) =>
+                        fetch(`https://res.cloudinary.com/${CLOUD_NAME}/image/list/${tag}.json`)
+                            .then((res) => (res.ok ? res.json() : { resources: [] }))
+                            .then((data) => ({ tag, items: data.resources || [] }))
+                    )
+                );
+
+                results.forEach((r) => {
+                    if (r.status !== "fulfilled") return;
+                    const { tag, items } = r.value;
+                    const normalized = normalizeCategory(tag);
+                    items.forEach((item) => {
+                        if (seen.has(item.public_id)) return;
+                        seen.add(item.public_id);
+                        allItems.push({ ...item, category: normalized });
+                    });
+                });
+
+                if (allItems.length === 0) {
+                    statusEl.textContent = 'No photos found yet. Add a tag like "food", "sun", "street", "greenery", or "rain" in Cloudinary.';
+                    return;
+                }
+
+                // Sort newest first
+                allItems.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                statusEl.style.display = "none";
+
+                allItems.forEach((item, idx) => {
+                    const imgUrl = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/q_auto,f_auto,w_900/v${item.version}/${item.public_id}.${item.format}`;
+                    const fullUrl = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/q_auto,f_auto/v${item.version}/${item.public_id}.${item.format}`;
+                    const label = item.category === "portfolio" ? "Featured" : item.category;
+
+                    const card = document.createElement("article");
+                    card.className = "photo-card";
+                    card.style.animationDelay = `${Math.min(idx * 0.08, 0.48)}s`;
+                    card.dataset.category = item.category;
+                    card.dataset.full = fullUrl;
+                    card.dataset.title = item.public_id.replace(/[-_]/g, " ");
+                    card.dataset.meta = `${label} · Vikram Gophane`;
+
+                    card.innerHTML = `
+                        <img src="${imgUrl}" alt="Photography by Vikram Gophane" loading="lazy">
+                        <div class="photo-overlay">
+                            <span class="photo-cat">${label}</span>
+                            <div class="photo-title">${card.dataset.title}</div>
+                            <div class="photo-meta">Pune, Maharashtra</div>
+                        </div>
+                    `;
+
+                    card.addEventListener("click", () => {
+                        openLightbox(visibleCards().indexOf(card));
+                    });
+
+                    gallery.appendChild(card);
+                    cards.push(card);
+                });
+            } catch (err) {
+                statusEl.textContent = "Could not load gallery. Make sure 'Resource list' is unchecked in Cloudinary Security settings.";
+            }
+        }
+
+        document.getElementById("lbClose").addEventListener("click", closeLightbox);
+        document.getElementById("lbPrev").addEventListener("click", () => openLightbox(currentIndex - 1));
+        document.getElementById("lbNext").addEventListener("click", () => openLightbox(currentIndex + 1));
+        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+        document.addEventListener("keydown", (e) => {
+            if (!lightbox.classList.contains("open")) return;
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowLeft") openLightbox(currentIndex - 1);
+            if (e.key === "ArrowRight") openLightbox(currentIndex + 1);
+        });
+
+        loadPhotos();
+    </script>
+
+</body>
+</html>
