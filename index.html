@@ -4,45 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Vikram Gophane — QA Engineer | Automation & Quality Engineering</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg: #030305;
-            --surface: rgba(14, 14, 20, 0.72);
-            --border: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(232, 201, 138, 0.45);
-            --text-primary: #fafafa;
-            --text-secondary: #a1a1aa;
-            --text-muted: #71717a;
-            --gold: #e8c98a;
-            --emerald: #34d399;
-            --blue: #60a5fa;
-            --radius: 18px;
+            --bg-black: #000000;
+            --surface: #0b0b0d;
+            --surface-elevated: #121216;
+            --gold: #d4af6a;
+            --gold-bright: #ecd29c;
+            --gold-muted: #9e7e42;
+            --gold-tint: rgba(212, 175, 106, 0.08);
+            --gold-border: rgba(212, 175, 106, 0.25);
+            --gold-border-strong: rgba(212, 175, 106, 0.55);
+            --text-primary: #f5f3ee;
+            --text-secondary: #a39f96;
+            --text-muted: #6f6c65;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --pill: 9999px;
+            --radius: 22px;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--bg);
+            background-color: var(--bg-black);
             color: var(--text-primary);
-            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
             line-height: 1.65;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
 
-        /* New Animation 1: Interactive Constellation Network Canvas */
-        #constellation {
+        /* Animated Background Canvas (Floating Gold Particles & Lines) */
+        #bg-canvas {
             position: fixed;
             inset: 0;
             width: 100%;
@@ -51,59 +57,31 @@
             pointer-events: none;
         }
 
-        /* New Animation 2: Drifting Aurora Orbs */
-        .aurora {
+        /* Breathing Top Ambient Glow */
+        .ambient {
             position: fixed;
-            border-radius: 50%;
-            filter: blur(90px);
+            top: -220px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1100px;
+            height: 520px;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 106, 0.12), transparent 68%);
             pointer-events: none;
             z-index: -2;
-            opacity: 0.22;
-        }
-        .aurora-1 {
-            width: 520px;
-            height: 520px;
-            background: radial-gradient(circle, #e8c98a, transparent 70%);
-            top: -140px;
-            left: -120px;
-            animation: drift1 14s ease-in-out infinite alternate;
-        }
-        .aurora-2 {
-            width: 480px;
-            height: 480px;
-            background: radial-gradient(circle, #34d399, transparent 70%);
-            bottom: -140px;
-            right: -100px;
-            animation: drift2 16s ease-in-out infinite alternate;
-        }
-        .aurora-3 {
-            width: 380px;
-            height: 380px;
-            background: radial-gradient(circle, #60a5fa, transparent 70%);
-            top: 40%;
-            left: 55%;
-            animation: drift3 12s ease-in-out infinite alternate;
+            animation: breathe 10s ease-in-out infinite alternate;
         }
 
-        @keyframes drift1 {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(90px, 70px) scale(1.15); }
-        }
-        @keyframes drift2 {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(-80px, -60px) scale(1.12); }
-        }
-        @keyframes drift3 {
-            0% { transform: translate(0, 0) scale(0.95); }
-            100% { transform: translate(-60px, 50px) scale(1.18); }
+        @keyframes breathe {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.7; }
+            100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
         }
 
         /* Subtle Dot Grid */
         .bg-grid {
             position: fixed;
             inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 32px 32px;
+            background-image: radial-gradient(rgba(212, 175, 106, 0.05) 1px, transparent 0);
+            background-size: 28px 28px;
             pointer-events: none;
             z-index: -1;
         }
@@ -115,8 +93,7 @@
             left: 0;
             height: 2.5px;
             width: 0%;
-            background: linear-gradient(90deg, var(--gold), var(--emerald), var(--blue));
-            box-shadow: 0 0 12px rgba(232, 201, 138, 0.7);
+            background: linear-gradient(90deg, var(--gold-muted), var(--gold-bright), var(--gold));
             z-index: 100;
         }
 
@@ -127,39 +104,39 @@
             padding: 0 22px;
         }
 
-        /* Hero Load-In Stagger */
+        /* Hero Load-In Animations */
         .hero-anim {
             opacity: 0;
-            transform: translateY(26px);
-            animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform: translateY(22px);
+            animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .d1 { animation-delay: 0.06s; }
-        .d2 { animation-delay: 0.16s; }
-        .d3 { animation-delay: 0.26s; }
-        .d4 { animation-delay: 0.36s; }
+        .d2 { animation-delay: 0.14s; }
+        .d3 { animation-delay: 0.22s; }
+        .d4 { animation-delay: 0.30s; }
         @keyframes rise { to { opacity: 1; transform: translateY(0); } }
 
         /* Scroll Reveal */
         .reveal {
             opacity: 0;
-            transform: translateY(30px) scale(0.97);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(26px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.visible {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
         }
 
-        /* Sticky Glass Navigation */
+        /* Sticky Pitch-Black Navbar */
         header {
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(3, 3, 5, 0.72);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .nav {
@@ -172,29 +149,26 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 12px;
             text-decoration: none;
             color: var(--text-primary);
             font-weight: 700;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
         }
 
         .brand-mark {
             width: 34px;
             height: 34px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #f3dcab, #c49b4e);
-            color: #090806;
+            border-radius: var(--pill);
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-muted));
+            color: #000000;
             font-family: "JetBrains Mono", monospace;
             font-size: 0.76rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 18px rgba(232, 201, 138, 0.3);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .brand:hover .brand-mark { transform: rotate(-10deg) scale(1.1); }
 
         .nav-links {
             display: flex;
@@ -205,30 +179,31 @@
         .nav-links a {
             color: var(--text-secondary);
             text-decoration: none;
-            font-size: 0.875rem;
+            font-size: 0.86rem;
             font-weight: 500;
             transition: color 0.2s ease;
         }
-        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover { color: var(--gold-bright); }
 
         .nav-cta {
-            padding: 8px 18px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, #f3dcab, #c49b4e);
-            color: #090806 !important;
-            font-weight: 700 !important;
+            padding: 9px 20px;
+            border-radius: var(--pill);
+            border: 1px solid var(--gold-border-strong);
+            background: var(--gold-tint);
+            color: var(--gold-bright) !important;
+            font-weight: 600 !important;
             font-size: 0.82rem !important;
-            box-shadow: 0 4px 18px rgba(232, 201, 138, 0.25);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
         }
         .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(232, 201, 138, 0.45);
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #000000 !important;
+            transform: translateY(-1px);
         }
 
         /* Hero */
         .hero {
-            padding: 88px 0 64px;
+            padding: 80px 0 58px;
             display: grid;
             grid-template-columns: 1fr auto;
             gap: 52px;
@@ -239,14 +214,13 @@
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: rgba(52, 211, 153, 0.1);
-            border: 1px solid rgba(52, 211, 153, 0.3);
-            color: #86efac;
+            padding: 7px 16px;
+            border-radius: var(--pill);
+            background: var(--gold-tint);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-bright);
             font-family: "JetBrains Mono", monospace;
-            font-size: 0.76rem;
-            font-weight: 500;
+            font-size: 0.74rem;
             margin-bottom: 20px;
         }
 
@@ -254,231 +228,240 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--emerald);
-            box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
-            animation: pulseDot 2s infinite;
+            background: var(--gold-bright);
+            animation: pulseDot 2.2s infinite;
         }
         @keyframes pulseDot {
-            0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-            70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 106, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(212, 175, 106, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 106, 0); }
         }
 
         .hero h1 {
             font-size: clamp(2.5rem, 5.2vw, 4rem);
             font-weight: 800;
             line-height: 1.06;
-            letter-spacing: -0.035em;
-            margin-bottom: 14px;
-            background: linear-gradient(90deg, #ffffff 0%, var(--gold) 35%, #ffffff 65%, var(--emerald) 100%);
-            background-size: 240% auto;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+            background: linear-gradient(100deg, #ffffff 0%, var(--gold-bright) 42%, var(--gold) 68%, #ffffff 100%);
+            background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: shimmerText 6s linear infinite;
+            animation: shimmerGold 7s linear infinite;
         }
-        @keyframes shimmerText {
+        @keyframes shimmerGold {
             0% { background-position: 0% center; }
-            100% { background-position: 240% center; }
+            100% { background-position: 200% center; }
         }
 
         .hero-role {
             font-family: "JetBrains Mono", monospace;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             color: var(--gold);
             margin-bottom: 18px;
         }
 
         .hero-desc {
             color: var(--text-secondary);
-            font-size: 1.02rem;
-            max-width: 600px;
+            font-size: 1rem;
+            max-width: 590px;
             margin-bottom: 28px;
         }
 
-        /* Brand-Colored Social Pills */
+        /* Circular Profile Photo Frame */
+        .photo-frame {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(145deg, var(--gold-bright), rgba(212, 175, 106, 0.25) 50%, var(--gold-muted));
+            box-shadow: 0 0 40px rgba(212, 175, 106, 0.22), 0 20px 50px rgba(0, 0, 0, 0.9);
+            flex-shrink: 0;
+            animation: floatAvatar 5.5s ease-in-out infinite alternate;
+        }
+        @keyframes floatAvatar {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-10px); }
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 50%;
+            display: block;
+            background: #0b0b0d;
+            border: 3px solid #000000;
+        }
+
+        /* Google-Style Circular Pill Social Buttons */
         .social-row {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 10px;
-            margin-bottom: 26px;
+            margin-bottom: 28px;
         }
 
         .social-pill {
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            padding: 7px 15px 7px 8px;
-            border-radius: 999px;
-            background: rgba(14, 14, 20, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #ffffff;
+            padding: 7px 18px 7px 7px;
+            border-radius: var(--pill);
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
             text-decoration: none;
             font-size: 0.84rem;
             font-weight: 600;
-            backdrop-filter: blur(12px);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
         }
 
         .social-pill .s-icon {
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 0.95rem;
             color: #ffffff;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.25s ease;
         }
 
-        .social-pill:hover { transform: translateY(-4px) scale(1.04); }
-        .social-pill:hover .s-icon { transform: rotate(12deg) scale(1.1); }
+        .social-pill:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold-border-strong);
+            background: var(--surface-elevated);
+        }
+        .social-pill:hover .s-icon { transform: scale(1.1); }
 
         .social-pill.instagram .s-icon { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-        .social-pill.instagram:hover { border-color: #d6249f; box-shadow: 0 8px 24px rgba(214, 36, 159, 0.38); }
-
         .social-pill.whatsapp .s-icon { background: #25d366; }
-        .social-pill.whatsapp:hover { border-color: #25d366; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.36); }
-
         .social-pill.linkedin .s-icon { background: #0a66c2; }
-        .social-pill.linkedin:hover { border-color: #0a66c2; box-shadow: 0 8px 24px rgba(10, 102, 194, 0.4); }
-
-        .social-pill.github .s-icon { background: #24292e; border: 1px solid rgba(255,255,255,0.3); }
-        .social-pill.github:hover { border-color: rgba(255,255,255,0.55); box-shadow: 0 8px 24px rgba(255, 255, 255, 0.16); }
-
-        .social-pill.email .s-icon { background: #ea4335; }
-        .social-pill.email:hover { border-color: #ea4335; box-shadow: 0 8px 24px rgba(234, 67, 53, 0.38); }
+        .social-pill.github .s-icon { background: #24292e; border: 1px solid rgba(255,255,255,0.22); }
+        .social-pill.email .s-icon { background: linear-gradient(135deg, var(--gold-bright), var(--gold-muted)); color: #000000; }
 
         .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
+        /* Google Search-Bar Style Circular Pill Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 12px 22px;
-            border-radius: 11px;
+            padding: 12px 26px;
+            border-radius: var(--pill);
             font-size: 0.88rem;
             font-weight: 700;
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
         .btn-gold {
-            background: linear-gradient(135deg, #f3dcab, #c49b4e);
-            color: #090806;
-            box-shadow: 0 6px 24px rgba(232, 201, 138, 0.28);
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #000000;
+            box-shadow: 0 8px 24px rgba(212, 175, 106, 0.22);
         }
         .btn-gold:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 34px rgba(232, 201, 138, 0.48);
+            box-shadow: 0 12px 32px rgba(212, 175, 106, 0.38);
         }
-        .btn-glass {
+        .btn-matte {
             background: var(--surface);
-            color: #f8fafc;
-            border: 1px solid var(--border);
-            backdrop-filter: blur(12px);
+            color: var(--text-primary);
+            border: 1px solid var(--gold-border);
         }
-        .btn-glass:hover {
-            border-color: var(--gold);
+        .btn-matte:hover {
+            border-color: var(--gold-bright);
+            background: var(--surface-elevated);
             transform: translateY(-2px);
         }
 
-        /* Floating Animated Frame for Photo */
-        .photo-frame {
+        /* Matte Cards with Gold Spotlight */
+        .matte-card {
             position: relative;
-            width: 204px;
-            height: 232px;
-            border-radius: 24px;
-            padding: 2.5px;
-            background: linear-gradient(145deg, var(--gold), rgba(255,255,255,0.12) 45%, var(--emerald));
-            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.75), 0 0 42px rgba(232, 201, 138, 0.16);
-            flex-shrink: 0;
-            animation: floatPhoto 5.5s ease-in-out infinite alternate;
-        }
-        @keyframes floatPhoto {
-            0% { transform: translateY(0) rotate(0deg); }
-            100% { transform: translateY(-10px) rotate(1.4deg); }
-        }
-        .photo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 22px;
-            display: block;
-            background: #0c0c10;
-        }
-
-        /* Spotlight + 3D Tilt Cards */
-        .spotlight-card {
-            position: relative;
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: rgba(11, 11, 13, 0.86);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
             overflow: hidden;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-            transform-style: preserve-3d;
+            backdrop-filter: blur(12px);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease,
+                        box-shadow 0.28s ease;
         }
-        .spotlight-card::before {
+        .matte-card::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 201, 138, 0.15), transparent 60%);
+            background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 106, 0.1), transparent 60%);
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
         }
-        .spotlight-card:hover {
-            border-color: var(--border-strong);
-            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+        .matte-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-border);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85);
         }
-        .spotlight-card:hover::before { opacity: 1; }
+        .matte-card:hover::before { opacity: 1; }
 
         /* Metrics */
         .metrics {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 14px;
-            margin-bottom: 82px;
+            margin-bottom: 80px;
         }
         .metric { padding: 22px 24px; }
-        .metric-val { font-size: 1.55rem; font-weight: 800; color: var(--gold); }
-        .metric-lbl { font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px; }
+        .metric-val {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            letter-spacing: -0.02em;
+        }
+        .metric-lbl { font-size: 0.79rem; color: var(--text-secondary); margin-top: 3px; }
 
-        /* Sections */
+        /* Section Headers */
         .section { padding: 24px 0 78px; }
         .section-head { margin-bottom: 34px; }
         .eyebrow {
             font-family: "JetBrains Mono", monospace;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.18em;
             color: var(--gold);
             margin-bottom: 8px;
         }
-        .section-title { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.025em; }
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
         .section-sub { color: var(--text-secondary); font-size: 0.95rem; margin-top: 6px; }
 
-        .projects-grid, .hobbies-grid, .skills-grid {
+        /* Projects & Skills */
+        .projects-grid, .skills-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
         }
-
         .project-card { padding: 30px; display: flex; flex-direction: column; }
         .project-badge {
             display: inline-flex;
             align-self: flex-start;
             font-family: "JetBrains Mono", monospace;
-            font-size: 0.72rem;
-            padding: 4px 11px;
-            border-radius: 999px;
-            background: rgba(232, 201, 138, 0.12);
-            border: 1px solid rgba(232, 201, 138, 0.3);
-            color: var(--gold);
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: var(--pill);
+            background: var(--gold-tint);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-bright);
             margin-bottom: 16px;
         }
         .project-title { font-size: 1.32rem; font-weight: 700; margin-bottom: 10px; }
@@ -486,45 +469,132 @@
         .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
         .chip {
             font-family: "JetBrains Mono", monospace;
-            font-size: 0.73rem;
-            padding: 4px 10px;
-            border-radius: 7px;
+            font-size: 0.72rem;
+            padding: 5px 13px;
+            border-radius: var(--pill);
             background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            color: #e2e8f0;
+            border: 1px solid var(--border-subtle);
+            color: #d7d3cb;
         }
 
-        /* REAL INTERACTIVE IPHONE SLIDE-TO-OPEN HOBBY PILLS */
+        /* Square Hobby Cards + Embedded iPhone Slide-to-Open Pill */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .hobby-square {
+            position: relative;
+            background: linear-gradient(165deg, rgba(16, 16, 20, 0.92) 0%, rgba(8, 8, 10, 0.96) 100%);
+            border: 1px solid var(--gold-border);
+            border-radius: 28px;
+            padding: 30px;
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            overflow: hidden;
+        }
+        .hobby-square:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-bright);
+        }
+
+        .hobby-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .hobby-icon-box {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(212, 175, 106, 0.18), rgba(158, 126, 66, 0.08));
+            border: 1px solid var(--gold-border-strong);
+            color: var(--gold-bright);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .hobby-tag-pill {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: var(--pill);
+            border: 1px solid var(--gold-border);
+            background: rgba(212, 175, 106, 0.06);
+        }
+
+        .hobby-title {
+            font-size: clamp(1.75rem, 3vw, 2.15rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .hobby-desc {
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+            margin-bottom: 18px;
+        }
+
+        .hobby-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+
+        .hobby-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.7rem;
+            color: #d6c39c;
+            padding: 5px 12px;
+            border-radius: var(--pill);
+            background: rgba(212, 175, 106, 0.07);
+            border: 1px solid rgba(212, 175, 106, 0.18);
+        }
+
+        /* Google-Style Circular Pill + iPhone Slide-to-Open Track */
         .real-slider {
             position: relative;
-            height: 68px;
-            border-radius: 9999px;
-            background: rgba(12, 12, 18, 0.9);
-            border: 1px solid rgba(52, 211, 153, 0.42);
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), 0 0 26px rgba(52, 211, 153, 0.12), inset 0 1px 1px rgba(255,255,255,0.08);
+            height: 62px;
+            border-radius: var(--pill);
+            background: #000000;
+            border: 1px solid var(--gold-border-strong);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9);
             overflow: hidden;
             user-select: none;
             -webkit-user-select: none;
             touch-action: none;
             display: flex;
             align-items: center;
-            padding: 6px;
-        }
-        .real-slider.photography {
-            border-color: rgba(232, 201, 138, 0.48);
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), 0 0 26px rgba(232, 201, 138, 0.14), inset 0 1px 1px rgba(255,255,255,0.08);
+            padding: 5px;
         }
 
         .slider-fill {
             position: absolute;
             top: 0; left: 0; bottom: 0;
             width: 0px;
-            background: linear-gradient(90deg, rgba(52, 211, 153, 0.25), rgba(96, 165, 250, 0.3));
+            background: linear-gradient(90deg, rgba(212, 175, 106, 0.2), rgba(236, 210, 156, 0.34));
             pointer-events: none;
             z-index: 1;
-        }
-        .real-slider.photography .slider-fill {
-            background: linear-gradient(90deg, rgba(232, 201, 138, 0.25), rgba(249, 115, 22, 0.28));
         }
 
         .real-slider::after {
@@ -532,7 +602,7 @@
             position: absolute;
             top: 0; left: -50%;
             width: 40%; height: 100%;
-            background: linear-gradient(105deg, transparent, rgba(255,255,255,0.12), transparent);
+            background: linear-gradient(105deg, transparent, rgba(236, 210, 156, 0.18), transparent);
             animation: slideSweep 2.6s ease-in-out infinite;
             pointer-events: none;
         }
@@ -541,22 +611,17 @@
         .slider-thumb {
             position: relative;
             z-index: 3;
-            width: 54px; height: 54px;
+            width: 50px; height: 50px;
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             cursor: grab;
             flex-shrink: 0;
-            background: linear-gradient(135deg, #34d399, #10b981);
-            color: #032116;
-            box-shadow: 0 0 22px rgba(52, 211, 153, 0.5);
-        }
-        .real-slider.photography .slider-thumb {
-            background: linear-gradient(135deg, #f3dcab, #c49b4e);
-            color: #0b0a08;
-            box-shadow: 0 0 22px rgba(232, 201, 138, 0.48);
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-muted));
+            color: #000000;
+            box-shadow: 0 0 18px rgba(212, 175, 106, 0.45);
         }
         .slider-thumb:active { cursor: grabbing; }
 
@@ -566,17 +631,17 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 64px;
+            padding: 0 58px;
             z-index: 2;
             pointer-events: none;
-            font-size: clamp(0.88rem, 2.5vw, 1rem);
-            font-weight: 700;
-            background: linear-gradient(90deg, rgba(255,255,255,0.4) 0%, #ffffff 50%, rgba(255,255,255,0.4) 100%);
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, rgba(212, 175, 106, 0.45) 0%, #f5f3ee 50%, rgba(212, 175, 106, 0.45) 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: slideTextShimmer 2.6s linear infinite;
+            animation: slideTextShimmer 2.5s linear infinite;
             transition: opacity 0.2s ease;
         }
         @keyframes slideTextShimmer {
@@ -586,19 +651,18 @@
 
         .slider-chevrons {
             position: absolute;
-            right: 20px;
+            right: 18px;
             z-index: 2;
             display: inline-flex;
             gap: 2px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             pointer-events: none;
         }
         .slider-chevrons i {
-            color: var(--emerald);
-            opacity: 0.25;
-            animation: chevronFlow 1.2s infinite;
+            color: var(--gold-bright);
+            opacity: 0.22;
+            animation: chevronFlow 1.25s infinite;
         }
-        .real-slider.photography .slider-chevrons i { color: var(--gold); }
         .slider-chevrons i:nth-child(2) { animation-delay: 0.18s; }
         .slider-chevrons i:nth-child(3) { animation-delay: 0.36s; }
         @keyframes chevronFlow {
@@ -615,20 +679,22 @@
         .info-card { padding: 28px; }
         .info-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
         .clean-list { list-style: none; display: grid; gap: 11px; }
-        .clean-list li { position: relative; padding-left: 18px; font-size: 0.92rem; color: #d4d4d8; }
+        .clean-list li { position: relative; padding-left: 18px; font-size: 0.92rem; color: #d7d3cb; }
         .clean-list li::before {
             content: "";
             position: absolute;
             left: 0; top: 9px;
-            width: 6px; height: 6px;
+            width: 5px; height: 5px;
             border-radius: 50%;
             background: var(--gold);
         }
 
+        /* Contact */
         .contact-card {
             padding: 52px 28px;
             text-align: center;
-            border: 1px solid rgba(232, 201, 138, 0.3);
+            border: 1px solid var(--gold-border);
+            background: linear-gradient(180deg, #0e0e12 0%, #050507 100%);
         }
         .contact-card h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 10px; }
         .contact-card p { color: var(--text-secondary); max-width: 500px; margin: 0 auto 26px; }
@@ -637,7 +703,7 @@
         footer {
             margin-top: 36px;
             padding: 26px 0 40px;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--border-subtle);
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -651,20 +717,18 @@
             .hero { grid-template-columns: 1fr; text-align: center; padding: 48px 0 38px; gap: 28px; }
             .hero-desc { margin-left: auto; margin-right: auto; }
             .social-row, .actions { justify-content: center; }
-            .photo-frame { margin: 0 auto; width: 158px; height: 180px; }
+            .photo-frame { margin: 0 auto; width: 170px; height: 170px; }
             .metrics { grid-template-columns: repeat(2, 1fr); }
             .projects-grid, .hobbies-grid, .skills-grid, .two-col { grid-template-columns: 1fr; }
+            .hobby-square { min-height: auto; padding: 24px 20px; }
             footer { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-    <!-- New Sleek Constellation & Aurora Background -->
-    <canvas id="constellation"></canvas>
-    <div class="aurora aurora-1"></div>
-    <div class="aurora aurora-2"></div>
-    <div class="aurora aurora-3"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="ambient"></div>
     <div class="bg-grid"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -696,10 +760,10 @@
                 <h1 class="hero-anim d2">Vikram Gophane</h1>
                 <div class="hero-role hero-anim d2">Manual &amp; Automation Testing · Selenium with Java</div>
                 <p class="hero-desc hero-anim d3">
-                    QA Engineer with 4+ years of experience across BFSI and Health Insurance domains. Focused on Selenium WebDriver with Java, TestNG, Maven, and Page Object Model (POM), alongside manual, REST API, SQL/MySQL, and Android application testing.
+                   QA Engineer | Selenium WebDriver with Java | Manual & Automation Testing | TestNG | Maven | API Testing | REST Assured | SQL | Jenkins | Agile/Scrum | BFSI Domain | Appium | Playwright |
                 </p>
 
-                <!-- Brand-Colored Social Media Pills -->
+                <!-- Google-Style Circular Pill Social Buttons -->
                 <div class="social-row hero-anim d3">
                     <a href="https://www.instagram.com/vicky.gophane/" target="_blank" rel="noopener noreferrer" class="social-pill instagram">
                         <span class="s-icon"><i class="fa-brands fa-instagram"></i></span><span>Instagram</span>
@@ -720,34 +784,35 @@
 
                 <div class="actions hero-anim d4">
                     <a href="#projects" class="btn btn-gold">Explore Projects</a>
-                    <a href="#hobbies" class="btn btn-glass">Explore Hobbies</a>
+                    <a href="#hobbies" class="btn btn-matte">Explore Hobbies</a>
                 </div>
             </div>
 
+            <!-- Circular Profile Picture -->
             <div class="photo-frame hero-anim d3">
                 <img
                     src="profile.jpg"
                     alt="Vikram Gophane"
-                    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 228%22%3E%3Crect width=%22200%22 height=%22228%22 fill=%22%230c0c10%22/%3E%3Ctext x=%22100%22 y=%22126%22 font-family=%22Plus Jakarta Sans,Arial,sans-serif%22 font-size=%2264%22 font-weight=%22800%22 fill=%22%23e8c98a%22 text-anchor=%22middle%22%3EVG%3C/text%3E%3C/svg%3E';"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='16623.jpg';}else{this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%230b0b0d%22/%3E%3Ctext x=%22100%22 y=%22118%22 font-family=%22Plus Jakarta Sans,Arial,sans-serif%22 font-size=%2264%22 font-weight=%22800%22 fill=%22%23d4af6a%22 text-anchor=%22middle%22%3EVG%3C/text%3E%3C/svg%3E';}"
                 >
             </div>
         </section>
 
         <!-- Metrics -->
         <section class="metrics">
-            <div class="spotlight-card metric reveal">
+            <div class="matte-card metric reveal">
                 <div class="metric-val">4+ Years</div>
                 <div class="metric-lbl">QA Experience (June 2022 – Present)</div>
             </div>
-            <div class="spotlight-card metric reveal">
+            <div class="matte-card metric reveal">
                 <div class="metric-val">BFSI</div>
                 <div class="metric-lbl">&amp; Health Insurance Domains</div>
             </div>
-            <div class="spotlight-card metric reveal">
+            <div class="matte-card metric reveal">
                 <div class="metric-val">Selenium</div>
                 <div class="metric-lbl">Java · TestNG · Maven · POM</div>
             </div>
-            <div class="spotlight-card metric reveal">
+            <div class="matte-card metric reveal">
                 <div class="metric-val">API + DB</div>
                 <div class="metric-lbl">Postman · REST Assured · SQL</div>
             </div>
@@ -762,7 +827,7 @@
             </div>
 
             <div class="projects-grid">
-                <article class="spotlight-card project-card reveal">
+                <article class="matte-card project-card reveal">
                     <span class="project-badge">Automation · Live Demo</span>
                     <h3 class="project-title">Naukri Auto Apply (Selenium with Java)</h3>
                     <p class="project-desc">
@@ -776,11 +841,11 @@
                     </div>
                     <div class="actions">
                         <a href="https://vickygophane.github.io/Naukri_Auto_Apply/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Live Demo ↗</a>
-                        <a href="https://wa.me/919637306424?text=Hi%20Vikram%2C%20I%20saw%20your%20Naukri%20Auto%20Apply%20(Selenium%20with%20Java)%20project.%20Please%20share%20the%20script." target="_blank" rel="noopener noreferrer" class="btn btn-glass">Request Script</a>
+                        <a href="https://wa.me/919637306424?text=Hi%20Vikram%2C%20I%20saw%20your%20Naukri%20Auto%20Apply%20(Selenium%20with%20Java)%20project.%20Please%20share%20the%20script." target="_blank" rel="noopener noreferrer" class="btn btn-matte">Request Script</a>
                     </div>
                 </article>
 
-                <article class="spotlight-card project-card reveal">
+                <article class="matte-card project-card reveal">
                     <span class="project-badge">Web Experience · Live Demo</span>
                     <h3 class="project-title">Interactive New Year Wishes Page</h3>
                     <p class="project-desc">
@@ -794,44 +859,88 @@
                     </div>
                     <div class="actions">
                         <a href="https://vickygophane.github.io/new-year-wishes/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Live Demo ↗</a>
-                        <a href="https://github.com/vickygophane" target="_blank" rel="noopener noreferrer" class="btn btn-glass">View GitHub</a>
+                        <a href="https://github.com/vickygophane" target="_blank" rel="noopener noreferrer" class="btn btn-matte">View GitHub</a>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- Real Draggable Slide-to-Open Hobbies -->
+        <!-- Square Hobby Cards with Real iPhone Slide-to-Open -->
         <section id="hobbies" class="section">
             <div class="section-head reveal">
                 <div class="eyebrow">Beyond Code</div>
-                <h2 class="section-title">My Hobbies</h2>
-                <p class="section-sub">Drag the glowing icon all the way to the right to unlock each page.</p>
+                <h2 class="section-title">My Photography &amp; Singing</h2>
+                <p class="section-sub">Drag the brushed-gold handle across each card to open its dedicated page.</p>
             </div>
 
             <div class="hobbies-grid reveal">
-                <div class="real-slider singing" data-url="hobbies/singing.html">
-                    <div class="slider-fill"></div>
-                    <div class="slider-thumb" role="button" aria-label="Slide to open Singing page">
-                        <i class="fa-solid fa-microphone-lines"></i>
+                <!-- My Photography Square Card -->
+                <div class="hobby-square">
+                    <div>
+                        <div class="hobby-top">
+                            <div class="hobby-icon-box">
+                                <i class="fa-solid fa-camera-retro"></i>
+                            </div>
+                            <span class="hobby-tag-pill">Live Gallery</span>
+                        </div>
+                        <h3 class="hobby-title">My Photography</h3>
+                        <p class="hobby-desc">
+                            Curated photography auto-synced from Cloudinary — featuring food, golden-hour sun, street moments, greenery, and rain frames.
+                        </p>
+                        <div class="hobby-meta-row">
+                            <span class="hobby-meta"><i class="fa-solid fa-utensils"></i> Food</span>
+                            <span class="hobby-meta"><i class="fa-solid fa-sun"></i> Sun</span>
+                            <span class="hobby-meta"><i class="fa-solid fa-road"></i> Street</span>
+                            <span class="hobby-meta"><i class="fa-solid fa-leaf"></i> Greenery</span>
+                            <span class="hobby-meta"><i class="fa-solid fa-cloud-rain"></i> Rain</span>
+                        </div>
                     </div>
-                    <div class="slider-text">Slide to Open Singing</div>
-                    <div class="slider-chevrons" aria-hidden="true">
-                        <i class="fa-solid fa-chevron-right"></i>
-                        <i class="fa-solid fa-chevron-right"></i>
-                        <i class="fa-solid fa-chevron-right"></i>
+
+                    <div class="real-slider" data-url="https://vickygophane.github.io/profile/hobbies/photography.html">
+                        <div class="slider-fill"></div>
+                        <div class="slider-thumb" role="button" aria-label="Slide to open My Photography">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <div class="slider-text">Slide to Open Photography</div>
+                        <div class="slider-chevrons" aria-hidden="true">
+                            <i class="fa-solid fa-chevron-right"></i>
+                            <i class="fa-solid fa-chevron-right"></i>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
                     </div>
                 </div>
 
-                <div class="real-slider photography" data-url="hobbies/photography.html">
-                    <div class="slider-fill"></div>
-                    <div class="slider-thumb" role="button" aria-label="Slide to open Photography page">
-                        <i class="fa-solid fa-camera-retro"></i>
+                <!-- Singing Square Card -->
+                <div class="hobby-square">
+                    <div>
+                        <div class="hobby-top">
+                            <div class="hobby-icon-box">
+                                <i class="fa-solid fa-microphone-lines"></i>
+                            </div>
+                            <span class="hobby-tag-pill">Music &amp; Vocals</span>
+                        </div>
+                        <h3 class="hobby-title">Singing</h3>
+                        <p class="hobby-desc">
+                            A dedicated space for my singing covers, acoustic sessions, Indian pop and Punjabi favorites, and studio practice tracks.
+                        </p>
+                        <div class="hobby-meta-row">
+                            <span class="hobby-meta"><i class="fa-solid fa-music"></i> Covers</span>
+                            <span class="hobby-meta"><i class="fa-solid fa-headphones"></i> Acoustic</span>
+                            <span class="hobby-meta"><i class="fa-solid fa-wave-square"></i> Studio Clips</span>
+                        </div>
                     </div>
-                    <div class="slider-text">Slide to Open Photography</div>
-                    <div class="slider-chevrons" aria-hidden="true">
-                        <i class="fa-solid fa-chevron-right"></i>
-                        <i class="fa-solid fa-chevron-right"></i>
-                        <i class="fa-solid fa-chevron-right"></i>
+
+                    <div class="real-slider" data-url="https://vickygophane.github.io/profile/hobbies/singing.html">
+                        <div class="slider-fill"></div>
+                        <div class="slider-thumb" role="button" aria-label="Slide to open Singing">
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+                        <div class="slider-text">Slide to Open Singing</div>
+                        <div class="slider-chevrons" aria-hidden="true">
+                            <i class="fa-solid fa-chevron-right"></i>
+                            <i class="fa-solid fa-chevron-right"></i>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -845,7 +954,7 @@
             </div>
 
             <div class="skills-grid">
-                <div class="spotlight-card skill-card reveal">
+                <div class="matte-card skill-card reveal">
                     <h3><span class="skill-num">01</span> Automation Testing</h3>
                     <div class="chip-row" style="margin-bottom: 0;">
                         <span class="chip">Selenium WebDriver</span>
@@ -857,7 +966,7 @@
                         <span class="chip">Cucumber BDD</span>
                     </div>
                 </div>
-                <div class="spotlight-card skill-card reveal">
+                <div class="matte-card skill-card reveal">
                     <h3><span class="skill-num">02</span> Manual Testing</h3>
                     <div class="chip-row" style="margin-bottom: 0;">
                         <span class="chip">Functional</span>
@@ -869,7 +978,7 @@
                         <span class="chip">Exploratory</span>
                     </div>
                 </div>
-                <div class="spotlight-card skill-card reveal">
+                <div class="matte-card skill-card reveal">
                     <h3><span class="skill-num">03</span> API, Programming &amp; DB</h3>
                     <div class="chip-row" style="margin-bottom: 0;">
                         <span class="chip">Core Java &amp; OOP</span>
@@ -880,7 +989,7 @@
                         <span class="chip">REST Assured</span>
                     </div>
                 </div>
-                <div class="spotlight-card skill-card reveal">
+                <div class="matte-card skill-card reveal">
                     <h3><span class="skill-num">04</span> Mobile, CI/CD &amp; Tools</h3>
                     <div class="chip-row" style="margin-bottom: 0;">
                         <span class="chip">Android Testing</span>
@@ -899,7 +1008,7 @@
         <!-- Education -->
         <section id="education" class="section">
             <div class="two-col">
-                <div class="spotlight-card info-card reveal">
+                <div class="matte-card info-card reveal">
                     <h3>Key Strengths</h3>
                     <ul class="clean-list">
                         <li>Balanced coverage combining exploratory manual testing with repeatable Selenium Java regression automation.</li>
@@ -907,7 +1016,7 @@
                         <li>Full-stack QA validation across UI, REST APIs, and SQL backend databases within Agile/Scrum teams.</li>
                     </ul>
                 </div>
-                <div class="spotlight-card info-card reveal">
+                <div class="matte-card info-card reveal">
                     <h3>Education</h3>
                     <div style="font-size: 1.08rem; font-weight: 700;">Master of Business Administration (MBA)</div>
                     <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">Pune, Maharashtra, India</div>
@@ -926,7 +1035,7 @@
 
         <!-- Contact -->
         <section id="contact" class="section">
-            <div class="spotlight-card contact-card reveal">
+            <div class="matte-card contact-card reveal">
                 <div class="eyebrow">Contact</div>
                 <h2>Let's Connect</h2>
                 <p>Open to QA Engineer and Automation Testing opportunities. Tap any button below to connect instantly.</p>
@@ -975,20 +1084,12 @@
         }, { threshold: 0.12 });
         document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-        // 3. Mouse-tracking card spotlight + subtle 3D tilt
-        document.querySelectorAll(".spotlight-card").forEach((card) => {
+        // 3. Mouse-tracking gold spotlight on cards
+        document.querySelectorAll(".matte-card").forEach((card) => {
             card.addEventListener("mousemove", (e) => {
                 const r = card.getBoundingClientRect();
-                const x = e.clientX - r.left;
-                const y = e.clientY - r.top;
-                card.style.setProperty("--mx", `${x}px`);
-                card.style.setProperty("--my", `${y}px`);
-                const rotY = ((x / r.width) - 0.5) * 4;
-                const rotX = -((y / r.height) - 0.5) * 4;
-                card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
-            });
-            card.addEventListener("mouseleave", () => {
-                card.style.transform = "";
+                card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                card.style.setProperty("--my", `${e.clientY - r.top}px`);
             });
         });
 
@@ -1011,7 +1112,7 @@
 
             function start(e) {
                 dragging = true;
-                maxSlide = slider.clientWidth - thumb.offsetWidth - 12;
+                maxSlide = slider.clientWidth - thumb.offsetWidth - 10;
                 startX = getX(e) - currentX;
                 thumb.style.transition = "none";
                 fill.style.transition = "none";
@@ -1020,7 +1121,7 @@
                 if (!dragging) return;
                 currentX = Math.max(0, Math.min(getX(e) - startX, maxSlide));
                 thumb.style.transform = `translateX(${currentX}px)`;
-                fill.style.width = `${currentX + thumb.offsetWidth + 6}px`;
+                fill.style.width = `${currentX + thumb.offsetWidth + 5}px`;
                 text.style.opacity = String(Math.max(0, 1 - currentX / (maxSlide * 0.7)));
             }
             function end() {
@@ -1045,31 +1146,27 @@
             }
         });
 
-        // 5. NEW Interactive Constellation Particle Network
-        const canvas = document.getElementById("constellation");
+        // 5. Pitch-Black Animated Gold Particle Constellation Background
+        const canvas = document.getElementById("bg-canvas");
         const ctx = canvas.getContext("2d");
         let w, h, nodes = [];
-        const mouse = { x: null, y: null };
 
-        function resize() {
+        function resizeBg() {
             w = canvas.width = window.innerWidth;
             h = canvas.height = window.innerHeight;
-            const count = Math.min(60, Math.floor((w * h) / 22000));
+            const count = Math.min(55, Math.floor((w * h) / 24000));
             nodes = Array.from({ length: count }, () => ({
                 x: Math.random() * w,
                 y: Math.random() * h,
-                vx: (Math.random() - 0.5) * 0.45,
-                vy: (Math.random() - 0.5) * 0.45,
-                r: Math.random() * 1.8 + 0.8,
-                color: Math.random() > 0.45 ? "rgba(232, 201, 138," : "rgba(52, 211, 153,"
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                r: Math.random() * 1.6 + 0.6
             }));
         }
-        window.addEventListener("resize", resize);
-        window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-        window.addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
-        resize();
+        window.addEventListener("resize", resizeBg);
+        resizeBg();
 
-        function drawConstellation() {
+        function drawBg() {
             ctx.clearRect(0, 0, w, h);
             for (let i = 0; i < nodes.length; i++) {
                 const n = nodes[i];
@@ -1080,7 +1177,7 @@
 
                 ctx.beginPath();
                 ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-                ctx.fillStyle = n.color + "0.75)";
+                ctx.fillStyle = "rgba(212, 175, 106, 0.55)";
                 ctx.fill();
 
                 for (let j = i + 1; j < nodes.length; j++) {
@@ -1090,27 +1187,15 @@
                         ctx.beginPath();
                         ctx.moveTo(n.x, n.y);
                         ctx.lineTo(m.x, m.y);
-                        ctx.strokeStyle = `rgba(232, 201, 138, ${0.14 * (1 - dist / 130)})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.stroke();
-                    }
-                }
-
-                if (mouse.x !== null) {
-                    const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-                    if (md < 160) {
-                        ctx.beginPath();
-                        ctx.moveTo(n.x, n.y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.strokeStyle = `rgba(52, 211, 153, ${0.28 * (1 - md / 160)})`;
-                        ctx.lineWidth = 0.9;
+                        ctx.strokeStyle = `rgba(212, 175, 106, ${0.12 * (1 - dist / 130)})`;
+                        ctx.lineWidth = 0.7;
                         ctx.stroke();
                     }
                 }
             }
-            requestAnimationFrame(drawConstellation);
+            requestAnimationFrame(drawBg);
         }
-        drawConstellation();
+        drawBg();
     </script>
 
 </body>
