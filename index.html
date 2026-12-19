@@ -167,6 +167,7 @@
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
+            z-index: 3;
         }
         .liquid-glass:hover {
             transform: translateY(-4px);
@@ -175,6 +176,79 @@
             box-shadow: 0 28px 64px rgba(0, 0, 0, 0.8), 0 0 28px rgba(212, 175, 106, 0.12), var(--glass-specular);
         }
         .liquid-glass:hover::before { opacity: 1; }
+
+        /* Card Photo Banner */
+        .card-media {
+            position: relative;
+            width: 100%;
+            height: 185px;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: #0d0d10;
+        }
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.82) contrast(1.06) saturate(0.95);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+        }
+        .card-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(10, 10, 12, 0.92) 100%);
+            pointer-events: none;
+        }
+        .liquid-glass:hover .card-media img {
+            transform: scale(1.06);
+            filter: brightness(0.96) contrast(1.08) saturate(1.06);
+        }
+        .card-media .media-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 2;
+        }
+
+        /* Compact Photo Banner for Skills & Info */
+        .card-media.compact {
+            height: 120px;
+        }
+
+        /* Full-Bleed Background Image Layer for Hobbies & Contact */
+        .card-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0.38;
+            filter: saturate(0.95) contrast(1.08);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .card-bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(8, 8, 10, 0.48) 0%, rgba(0, 0, 0, 0.88) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .liquid-glass:hover .card-bg-img {
+            transform: scale(1.06);
+            opacity: 0.5;
+        }
+        .card-fg {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
 
         /* Floating Liquid Glass Capsule Navbar */
         header {
@@ -257,7 +331,7 @@
 
         /* Minimal Floating Profile Hero */
         .hero {
-            padding: 64px 0 56px;
+            padding: 64px 0 42px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -298,6 +372,7 @@
             font-family: "JetBrains Mono", monospace;
             font-size: 1rem;
             color: var(--gold-bright);
+            max-width: 920px;
         }
 
         /* Liquid Glass Circular Pill Social Buttons */
@@ -356,15 +431,6 @@
             text-decoration: none;
             transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-            color: #000000;
-            box-shadow: 0 8px 24px rgba(212, 175, 106, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-        }
-        .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(212, 175, 106, 0.4);
-        }
         .btn-glass {
             background: rgba(255, 255, 255, 0.06);
             color: var(--text-primary);
@@ -382,7 +448,7 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 14px;
-            margin-bottom: 80px;
+            margin-bottom: 72px;
         }
         .metric { padding: 22px 24px; border-radius: 24px; }
         .metric-val {
@@ -394,7 +460,7 @@
         .metric-lbl { font-size: 0.79rem; color: var(--text-secondary); margin-top: 3px; }
 
         /* Section Headers */
-        .section { padding: 24px 0 78px; }
+        .section { padding: 24px 0 72px; }
         .section-head { margin-bottom: 34px; }
         .eyebrow {
             font-family: "JetBrains Mono", monospace;
@@ -417,20 +483,22 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
         }
-        .project-card { padding: 30px; display: flex; flex-direction: column; }
+        .project-card { display: flex; flex-direction: column; }
+        .project-body { padding: 24px 28px 28px; display: flex; flex-direction: column; flex-grow: 1; }
         .project-badge {
             display: inline-flex;
             align-self: flex-start;
             font-family: "JetBrains Mono", monospace;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             letter-spacing: 0.06em;
             text-transform: uppercase;
             padding: 5px 14px;
             border-radius: var(--pill);
-            background: rgba(212, 175, 106, 0.12);
-            border: 1px solid var(--gold-border);
+            background: rgba(0, 0, 0, 0.58);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--gold-border-strong);
             color: var(--gold-bright);
-            margin-bottom: 16px;
         }
         .project-title { font-size: 1.32rem; font-weight: 700; margin-bottom: 10px; }
         .project-desc { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 20px; flex-grow: 1; }
@@ -456,9 +524,6 @@
             padding: 30px;
             min-height: 360px;
             border-radius: 32px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
         }
 
         .hobby-top {
@@ -472,7 +537,9 @@
             width: 64px;
             height: 64px;
             border-radius: 50%;
-            background: rgba(212, 175, 106, 0.14);
+            background: rgba(212, 175, 106, 0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--gold-border-strong);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
             color: var(--gold-bright);
@@ -489,9 +556,10 @@
             color: var(--gold-bright);
             padding: 6px 14px;
             border-radius: var(--pill);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.05);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
         .hobby-title {
             font-size: clamp(1.75rem, 3vw, 2.15rem);
@@ -502,7 +570,7 @@
             margin-bottom: 10px;
         }
         .hobby-desc {
-            color: var(--text-secondary);
+            color: #dfd9cd;
             font-size: 0.93rem;
             margin-bottom: 18px;
         }
@@ -521,8 +589,10 @@
             color: var(--gold-bright);
             padding: 5px 12px;
             border-radius: var(--pill);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
         }
 
         /* Liquid Glass iPhone Slide-to-Open Track */
@@ -530,8 +600,10 @@
             position: relative;
             height: 62px;
             border-radius: var(--pill);
-            background: rgba(0, 0, 0, 0.42);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
             overflow: hidden;
             user-select: none;
@@ -623,12 +695,12 @@
         }
 
         /* Skills & Info */
-        .skill-card { padding: 26px; }
+        .skill-body { padding: 20px 24px 24px; }
         .skill-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
         .skill-num { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--gold); }
 
         .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-        .info-card { padding: 28px; }
+        .info-body { padding: 22px 26px 26px; }
         .info-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
         .clean-list { list-style: none; display: grid; gap: 11px; }
         .clean-list li { position: relative; padding-left: 18px; font-size: 0.92rem; color: #e2ddd3; }
@@ -642,13 +714,13 @@
         }
 
         /* Contact */
-        .contact-card { padding: 52px 28px; text-align: center; border-radius: 32px; }
-        .contact-card h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 10px; }
-        .contact-card p { color: var(--text-secondary); max-width: 500px; margin: 0 auto 26px; }
+        .contact-card { padding: 42px 28px; text-align: center; border-radius: 32px; }
+        .contact-card h2 { font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 800; margin-bottom: 10px; }
+        .contact-card p { color: #dfd9cd; max-width: 520px; margin: 0 auto 24px; }
         .contact-social-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
         footer {
-            margin-top: 36px;
+            margin-top: 24px;
             padding: 26px 0 44px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
@@ -661,7 +733,7 @@
 
         @media (max-width: 820px) {
             .nav-links { display: none; }
-            .hero { padding: 48px 0 42px; }
+            .hero { padding: 48px 0 32px; }
             .photo-frame { width: 150px; height: 150px; }
             .metrics { grid-template-columns: repeat(2, 1fr); }
             .projects-grid, .hobbies-grid, .skills-grid, .two-col { grid-template-columns: 1fr; }
@@ -686,8 +758,8 @@
                 <span>Vikram Gophane</span>
             </a>
             <ul class="nav-links">
-                <li><a href="#projects">Projects</a></li>
                 <li><a href="#hobbies">Hobbies</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
@@ -711,7 +783,142 @@
             </div>
         </section>
 
-        <!-- Metrics -->
+        <!-- Contact (Moved to top right after Hero) -->
+        <section id="contact" class="section" style="padding-top: 8px; padding-bottom: 56px;">
+            <div class="liquid-glass contact-card reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85"
+                    alt="Dark Golden Abstract Background"
+                    class="card-bg-img"
+                    style="opacity: 0.3;"
+                    loading="lazy"
+                >
+                <div class="card-bg-overlay"></div>
+                <div class="card-fg" style="align-items: center;">
+                    <div class="eyebrow">Contact</div>
+                    <h2>Let's Connect</h2>
+                    <p>Open to QA Engineer and Automation Testing opportunities. Tap any button below to connect instantly.</p>
+                    <div class="contact-social-row">
+                        <a href="https://www.instagram.com/vicky.gophane/" target="_blank" rel="noopener noreferrer" class="social-pill instagram">
+                            <span class="s-icon"><i class="fa-brands fa-instagram"></i></span><span>Instagram</span>
+                        </a>
+                        <a href="https://wa.me/919637306424?text=Hi%20Vikram%2C%20I%20would%20like%20to%20connect%20regarding%20a%20QA%20opportunity." target="_blank" rel="noopener noreferrer" class="social-pill whatsapp">
+                            <span class="s-icon"><i class="fa-brands fa-whatsapp"></i></span><span>WhatsApp</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/vikram-gophane" target="_blank" rel="noopener noreferrer" class="social-pill linkedin">
+                            <span class="s-icon"><i class="fa-brands fa-linkedin-in"></i></span><span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/vickygophane" target="_blank" rel="noopener noreferrer" class="social-pill github">
+                            <span class="s-icon"><i class="fa-brands fa-github"></i></span><span>GitHub</span>
+                        </a>
+                        <a href="mailto:vikramgophane3@gmail.com" class="social-pill email">
+                            <span class="s-icon"><i class="fa-solid fa-envelope"></i></span><span>Email</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beyond Code: My Photography & Singing -->
+        <section id="hobbies" class="section">
+            <div class="section-head reveal">
+                <div class="eyebrow">Beyond Code</div>
+                <h2 class="section-title">My Photography &amp; Singing</h2>
+                <p class="section-sub">Drag the brushed-gold handle across each card to open its dedicated page.</p>
+            </div>
+
+            <div class="hobbies-grid reveal">
+                <!-- My Photography Square Card -->
+                <div class="liquid-glass hobby-square">
+                    <img
+                        src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85"
+                        alt="Photography Camera Lens"
+                        class="card-bg-img"
+                        loading="lazy"
+                    >
+                    <div class="card-bg-overlay"></div>
+                    <div class="card-fg">
+                        <div>
+                            <div class="hobby-top">
+                                <div class="hobby-icon-box">
+                                    <i class="fa-solid fa-camera-retro"></i>
+                                </div>
+                                <span class="hobby-tag-pill">Live Gallery</span>
+                            </div>
+                            <h3 class="hobby-title">My Photography</h3>
+                            <p class="hobby-desc">
+                                Curated photography auto-synced from Cloudinary — featuring food, golden-hour sun, street moments, greenery, and rain frames.
+                            </p>
+                            <div class="hobby-meta-row">
+                                <span class="hobby-meta"><i class="fa-solid fa-utensils"></i> Food</span>
+                                <span class="hobby-meta"><i class="fa-solid fa-sun"></i> Sun</span>
+                                <span class="hobby-meta"><i class="fa-solid fa-road"></i> Street</span>
+                                <span class="hobby-meta"><i class="fa-solid fa-leaf"></i> Greenery</span>
+                                <span class="hobby-meta"><i class="fa-solid fa-cloud-rain"></i> Rain</span>
+                            </div>
+                        </div>
+
+                        <div class="real-slider" data-url="https://vickygophane.github.io/profile/hobbies/photography.html">
+                            <div class="slider-fill"></div>
+                            <div class="slider-thumb" role="button" aria-label="Slide to open My Photography">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+                            <div class="slider-text">Slide to Open</div>
+                            <div class="slider-chevrons" aria-hidden="true">
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Singing Square Card -->
+                <div class="liquid-glass hobby-square">
+                    <img
+                        src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85"
+                        alt="Studio Recording Console and Microphone"
+                        class="card-bg-img"
+                        loading="lazy"
+                    >
+                    <div class="card-bg-overlay"></div>
+                    <div class="card-fg">
+                        <div>
+                            <div class="hobby-top">
+                                <div class="hobby-icon-box">
+                                    <i class="fa-solid fa-microphone-lines"></i>
+                                </div>
+                                <span class="hobby-tag-pill">Music &amp; Vocals</span>
+                            </div>
+                            <h3 class="hobby-title">Singing</h3>
+                            <p class="hobby-desc">
+                                A dedicated space for my singing covers, acoustic sessions, Indian pop and Punjabi favorites, and studio practice tracks.
+                            </p>
+                            <div class="hobby-meta-row">
+                                <span class="hobby-meta"><i class="fa-solid fa-music"></i> Covers</span>
+                                <span class="hobby-meta"><i class="fa-solid fa-headphones"></i> Acoustic</span>
+                                <span class="hobby-meta"><i class="fa-solid fa-wave-square"></i> Studio Clips</span>
+                            </div>
+                        </div>
+
+                        <div class="real-slider" data-url="https://vickygophane.github.io/profile/hobbies/singing.html">
+                            <div class="slider-fill"></div>
+                            <div class="slider-thumb" role="button" aria-label="Slide to open Singing">
+                                <i class="fa-solid fa-microphone"></i>
+                            </div>
+                            <div class="slider-text">Slide to Open</div>
+                            <div class="slider-chevrons" aria-hidden="true">
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics (Moved directly after Beyond Code) -->
         <section class="metrics">
             <div class="liquid-glass metric reveal">
                 <div class="metric-val">4+ Years</div>
@@ -731,7 +938,7 @@
             </div>
         </section>
 
-        <!-- Featured Projects -->
+        <!-- Selected Work: Featured Projects -->
         <section id="projects" class="section">
             <div class="section-head reveal">
                 <div class="eyebrow">Selected Work</div>
@@ -741,153 +948,90 @@
 
             <div class="projects-grid">
                 <article class="liquid-glass project-card reveal">
-                    <span class="project-badge">Automation · Live Demo</span>
-                    <h3 class="project-title">Naukri Auto Apply (Selenium with Java)</h3>
-                    <p class="project-desc">
-                        Browser automation project demonstrating automated login, job discovery, and quick-apply workflows built with Selenium WebDriver and Java.
-                    </p>
-                    <div class="chip-row">
-                        <span class="chip">Java</span>
-                        <span class="chip">Selenium WebDriver</span>
-                        <span class="chip">TestNG</span>
-                        <span class="chip">Maven</span>
+                    <div class="card-media">
+                        <img
+                            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=85"
+                            alt="Selenium Java Automation Code"
+                            loading="lazy"
+                        >
+                        <span class="project-badge media-badge">Automation · Live Demo</span>
                     </div>
-
-                    <!-- iOS-Style Liquid Glass Slider for Naukri Auto Apply -->
-                    <div class="real-slider" data-url="https://vickygophane.github.io/Naukri_Auto_Apply/" style="margin-bottom: 14px;">
-                        <div class="slider-fill"></div>
-                        <div class="slider-thumb" role="button" aria-label="Slide to open Naukri Auto Apply">
-                            <i class="fa-solid fa-robot"></i>
+                    <div class="project-body">
+                        <h3 class="project-title">Naukri Auto Apply (Selenium with Java)</h3>
+                        <p class="project-desc">
+                            Browser automation project demonstrating automated login, job discovery, and quick-apply workflows built with Selenium WebDriver and Java.
+                        </p>
+                        <div class="chip-row">
+                            <span class="chip">Java</span>
+                            <span class="chip">Selenium WebDriver</span>
+                            <span class="chip">TestNG</span>
+                            <span class="chip">Maven</span>
                         </div>
-                        <div class="slider-text">Slide to Open</div>
-                        <div class="slider-chevrons" aria-hidden="true">
-                            <i class="fa-solid fa-chevron-right"></i>
-                            <i class="fa-solid fa-chevron-right"></i>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                    </div>
 
-                    <div class="actions">
-                        <a href="https://wa.me/919637306424?text=Hi%20Vikram%2C%20I%20saw%20your%20Naukri%20Auto%20Apply%20(Selenium%20with%20Java)%20project.%20Please%20share%20the%20script." target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="width: 100%;">
-                            <i class="fa-brands fa-whatsapp"></i> Request Script
-                        </a>
+                        <!-- iOS-Style Liquid Glass Slider for Naukri Auto Apply -->
+                        <div class="real-slider" data-url="https://vickygophane.github.io/Naukri_Auto_Apply/" style="margin-bottom: 14px;">
+                            <div class="slider-fill"></div>
+                            <div class="slider-thumb" role="button" aria-label="Slide to open Naukri Auto Apply">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="slider-text">Slide to Open</div>
+                            <div class="slider-chevrons" aria-hidden="true">
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </div>
+
+                        <div class="actions">
+                            <a href="https://wa.me/919637306424?text=Hi%20Vikram%2C%20I%20saw%20your%20Naukri%20Auto%20Apply%20(Selenium%20with%20Java)%20project.%20Please%20share%20the%20script." target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="width: 100%;">
+                                <i class="fa-brands fa-whatsapp"></i> Request Script
+                            </a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="liquid-glass project-card reveal">
-                    <span class="project-badge">Web Experience · Live Demo</span>
-                    <h3 class="project-title">Interactive New Year Wishes Page</h3>
-                    <p class="project-desc">
-                        Animated greeting web experience hosted on GitHub Pages featuring smooth slide transitions, interactive visuals, and a dark aesthetic.
-                    </p>
-                    <div class="chip-row">
-                        <span class="chip">HTML5</span>
-                        <span class="chip">CSS3</span>
-                        <span class="chip">JavaScript</span>
-                        <span class="chip">GitHub Pages</span>
+                    <div class="card-media">
+                        <img
+                            src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=1200&q=85"
+                            alt="Interactive New Year Fireworks and Gold Bokeh"
+                            loading="lazy"
+                        >
+                        <span class="project-badge media-badge">Web Experience · Live Demo</span>
                     </div>
-
-                    <!-- iOS-Style Liquid Glass Slider for New Year Wishes -->
-                    <div class="real-slider" data-url="https://vickygophane.github.io/new-year-wishes/" style="margin-bottom: 14px;">
-                        <div class="slider-fill"></div>
-                        <div class="slider-thumb" role="button" aria-label="Slide to open New Year Wishes Page">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <div class="project-body">
+                        <h3 class="project-title">Interactive New Year Wishes Page</h3>
+                        <p class="project-desc">
+                            Animated greeting web experience hosted on GitHub Pages featuring smooth slide transitions, interactive visuals, and a dark aesthetic.
+                        </p>
+                        <div class="chip-row">
+                            <span class="chip">HTML5</span>
+                            <span class="chip">CSS3</span>
+                            <span class="chip">JavaScript</span>
+                            <span class="chip">GitHub Pages</span>
                         </div>
-                        <div class="slider-text">Slide to Open</div>
-                        <div class="slider-chevrons" aria-hidden="true">
-                            <i class="fa-solid fa-chevron-right"></i>
-                            <i class="fa-solid fa-chevron-right"></i>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                    </div>
 
-                    <div class="actions">
-                        <a href="https://github.com/vickygophane" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="width: 100%;">
-                            <i class="fa-brands fa-github"></i> View GitHub
-                        </a>
+                        <!-- iOS-Style Liquid Glass Slider for New Year Wishes -->
+                        <div class="real-slider" data-url="https://vickygophane.github.io/new-year-wishes/" style="margin-bottom: 14px;">
+                            <div class="slider-fill"></div>
+                            <div class="slider-thumb" role="button" aria-label="Slide to open New Year Wishes Page">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div class="slider-text">Slide to Open</div>
+                            <div class="slider-chevrons" aria-hidden="true">
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <i class="fa-solid fa-chevron-right"></i>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </div>
+
+                        <div class="actions">
+                            <a href="https://github.com/vickygophane" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="width: 100%;">
+                                <i class="fa-brands fa-github"></i> View GitHub
+                            </a>
+                        </div>
                     </div>
                 </article>
-            </div>
-        </section>
-
-        <!-- Liquid Glass Square Hobby Cards with Real iPhone Slide-to-Open -->
-        <section id="hobbies" class="section">
-            <div class="section-head reveal">
-                <div class="eyebrow">Beyond Code</div>
-                <h2 class="section-title">My Photography &amp; Singing</h2>
-                <p class="section-sub">Drag the brushed-gold handle across each card to open its dedicated page.</p>
-            </div>
-
-            <div class="hobbies-grid reveal">
-                <!-- My Photography Square Card -->
-                <div class="liquid-glass hobby-square">
-                    <div>
-                        <div class="hobby-top">
-                            <div class="hobby-icon-box">
-                                <i class="fa-solid fa-camera-retro"></i>
-                            </div>
-                            <span class="hobby-tag-pill">Live Gallery</span>
-                        </div>
-                        <h3 class="hobby-title">My Photography</h3>
-                        <p class="hobby-desc">
-                            Curated photography auto-synced from Cloudinary — featuring food, golden-hour sun, street moments, greenery, and rain frames.
-                        </p>
-                        <div class="hobby-meta-row">
-                            <span class="hobby-meta"><i class="fa-solid fa-utensils"></i> Food</span>
-                            <span class="hobby-meta"><i class="fa-solid fa-sun"></i> Sun</span>
-                            <span class="hobby-meta"><i class="fa-solid fa-road"></i> Street</span>
-                            <span class="hobby-meta"><i class="fa-solid fa-leaf"></i> Greenery</span>
-                            <span class="hobby-meta"><i class="fa-solid fa-cloud-rain"></i> Rain</span>
-                        </div>
-                    </div>
-
-                    <div class="real-slider" data-url="https://vickygophane.github.io/profile/hobbies/photography.html">
-                        <div class="slider-fill"></div>
-                        <div class="slider-thumb" role="button" aria-label="Slide to open My Photography">
-                            <i class="fa-solid fa-camera"></i>
-                        </div>
-                        <div class="slider-text">Slide to Open</div>
-                        <div class="slider-chevrons" aria-hidden="true">
-                            <i class="fa-solid fa-chevron-right"></i>
-                            <i class="fa-solid fa-chevron-right"></i>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Singing Square Card -->
-                <div class="liquid-glass hobby-square">
-                    <div>
-                        <div class="hobby-top">
-                            <div class="hobby-icon-box">
-                                <i class="fa-solid fa-microphone-lines"></i>
-                            </div>
-                            <span class="hobby-tag-pill">Music &amp; Vocals</span>
-                        </div>
-                        <h3 class="hobby-title">Singing</h3>
-                        <p class="hobby-desc">
-                            A dedicated space for my singing covers, acoustic sessions, Indian pop and Punjabi favorites, and studio practice tracks.
-                        </p>
-                        <div class="hobby-meta-row">
-                            <span class="hobby-meta"><i class="fa-solid fa-music"></i> Covers</span>
-                            <span class="hobby-meta"><i class="fa-solid fa-headphones"></i> Acoustic</span>
-                            <span class="hobby-meta"><i class="fa-solid fa-wave-square"></i> Studio Clips</span>
-                        </div>
-                    </div>
-
-                    <div class="real-slider" data-url="https://vickygophane.github.io/profile/hobbies/singing.html">
-                        <div class="slider-fill"></div>
-                        <div class="slider-thumb" role="button" aria-label="Slide to open Singing">
-                            <i class="fa-solid fa-microphone"></i>
-                        </div>
-                        <div class="slider-text">Slide to Open</div>
-                        <div class="slider-chevrons" aria-hidden="true">
-                            <i class="fa-solid fa-chevron-right"></i>
-                            <i class="fa-solid fa-chevron-right"></i>
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -900,106 +1044,138 @@
 
             <div class="skills-grid">
                 <div class="liquid-glass skill-card reveal">
-                    <h3><span class="skill-num">01</span> Automation Testing</h3>
-                    <div class="chip-row" style="margin-bottom: 0;">
-                        <span class="chip">Selenium WebDriver</span>
-                        <span class="chip">Java</span>
-                        <span class="chip">TestNG</span>
-                        <span class="chip">Maven</span>
-                        <span class="chip">Page Object Model (POM)</span>
-                        <span class="chip">Data-Driven Framework</span>
-                        <span class="chip">Cucumber BDD</span>
+                    <div class="card-media compact">
+                        <img
+                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85"
+                            alt="Automation Testing Technology"
+                            loading="lazy"
+                        >
                     </div>
-                </div>
-                <div class="liquid-glass skill-card reveal">
-                    <h3><span class="skill-num">02</span> Manual Testing</h3>
-                    <div class="chip-row" style="margin-bottom: 0;">
-                        <span class="chip">Functional</span>
-                        <span class="chip">Regression</span>
-                        <span class="chip">Smoke &amp; Sanity</span>
-                        <span class="chip">Integration &amp; System</span>
-                        <span class="chip">UAT</span>
-                        <span class="chip">Compatibility</span>
-                        <span class="chip">Exploratory</span>
-                    </div>
-                </div>
-                <div class="liquid-glass skill-card reveal">
-                    <h3><span class="skill-num">03</span> API, Programming &amp; DB</h3>
-                    <div class="chip-row" style="margin-bottom: 0;">
-                        <span class="chip">Core Java &amp; OOP</span>
-                        <span class="chip">SQL / MySQL</span>
-                        <span class="chip">JavaScript (Basic)</span>
-                        <span class="chip">Postman</span>
-                        <span class="chip">Swagger</span>
-                        <span class="chip">REST Assured</span>
-                    </div>
-                </div>
-                <div class="liquid-glass skill-card reveal">
-                    <h3><span class="skill-num">04</span> Mobile, CI/CD &amp; Tools</h3>
-                    <div class="chip-row" style="margin-bottom: 0;">
-                        <span class="chip">Android Testing</span>
-                        <span class="chip">BrowserStack</span>
-                        <span class="chip">Sauce Labs</span>
-                        <span class="chip">Appium</span>
-                        <span class="chip">Playwright</span>
-                        <span class="chip">Jenkins</span>
-                        <span class="chip">GitLab CI/CD</span>
-                        <span class="chip">JIRA</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section id="education" class="section">
-            <div class="two-col">
-                <div class="liquid-glass info-card reveal">
-                    <h3>Key Strengths</h3>
-                    <ul class="clean-list">
-                        <li>Balanced coverage combining exploratory manual testing with repeatable Selenium Java regression automation.</li>
-                        <li>Strong BFSI and Health Insurance domain understanding across banking transactions, loans, policies, payments, and claims.</li>
-                        <li>Full-stack QA validation across UI, REST APIs, and SQL backend databases within Agile/Scrum teams.</li>
-                    </ul>
-                </div>
-                <div class="liquid-glass info-card reveal">
-                    <h3>Education</h3>
-                    <div style="font-size: 1.08rem; font-weight: 700;">Master of Business Administration (MBA)</div>
-                    <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">Pune, Maharashtra, India</div>
-                    <div style="margin-top: 20px;">
-                        <div class="eyebrow" style="margin-bottom: 8px;">Methodologies</div>
+                    <div class="skill-body">
+                        <h3><span class="skill-num">01</span> Automation Testing</h3>
                         <div class="chip-row" style="margin-bottom: 0;">
-                            <span class="chip">Agile</span>
-                            <span class="chip">Scrum</span>
-                            <span class="chip">Kanban</span>
-                            <span class="chip">SDLC / STLC</span>
+                            <span class="chip">Selenium WebDriver</span>
+                            <span class="chip">Java</span>
+                            <span class="chip">TestNG</span>
+                            <span class="chip">Maven</span>
+                            <span class="chip">Page Object Model (POM)</span>
+                            <span class="chip">Data-Driven Framework</span>
+                            <span class="chip">Cucumber BDD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="liquid-glass skill-card reveal">
+                    <div class="card-media compact">
+                        <img
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85"
+                            alt="Manual Testing & Quality Metrics"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="skill-body">
+                        <h3><span class="skill-num">02</span> Manual Testing</h3>
+                        <div class="chip-row" style="margin-bottom: 0;">
+                            <span class="chip">Functional</span>
+                            <span class="chip">Regression</span>
+                            <span class="chip">Smoke &amp; Sanity</span>
+                            <span class="chip">Integration &amp; System</span>
+                            <span class="chip">UAT</span>
+                            <span class="chip">Compatibility</span>
+                            <span class="chip">Exploratory</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="liquid-glass skill-card reveal">
+                    <div class="card-media compact">
+                        <img
+                            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85"
+                            alt="API Testing and Databases"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="skill-body">
+                        <h3><span class="skill-num">03</span> API, Programming &amp; DB</h3>
+                        <div class="chip-row" style="margin-bottom: 0;">
+                            <span class="chip">Core Java &amp; OOP</span>
+                            <span class="chip">SQL / MySQL</span>
+                            <span class="chip">JavaScript (Basic)</span>
+                            <span class="chip">Postman</span>
+                            <span class="chip">Swagger</span>
+                            <span class="chip">REST Assured</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="liquid-glass skill-card reveal">
+                    <div class="card-media compact">
+                        <img
+                            src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=85"
+                            alt="Mobile Testing and CI/CD Tools"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="skill-body">
+                        <h3><span class="skill-num">04</span> Mobile, CI/CD &amp; Tools</h3>
+                        <div class="chip-row" style="margin-bottom: 0;">
+                            <span class="chip">Android Testing</span>
+                            <span class="chip">BrowserStack</span>
+                            <span class="chip">Sauce Labs</span>
+                            <span class="chip">Appium</span>
+                            <span class="chip">Playwright</span>
+                            <span class="chip">Jenkins</span>
+                            <span class="chip">GitLab CI/CD</span>
+                            <span class="chip">JIRA</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact -->
-        <section id="contact" class="section">
-            <div class="liquid-glass contact-card reveal">
-                <div class="eyebrow">Contact</div>
-                <h2>Let's Connect</h2>
-                <p>Open to QA Engineer and Automation Testing opportunities. Tap any button below to connect instantly.</p>
-                <div class="contact-social-row">
-                    <a href="https://www.instagram.com/vicky.gophane/" target="_blank" rel="noopener noreferrer" class="social-pill instagram">
-                        <span class="s-icon"><i class="fa-brands fa-instagram"></i></span><span>Instagram</span>
-                    </a>
-                    <a href="https://wa.me/919637306424?text=Hi%20Vikram%2C%20I%20would%20like%20to%20connect%20regarding%20a%20QA%20opportunity." target="_blank" rel="noopener noreferrer" class="social-pill whatsapp">
-                        <span class="s-icon"><i class="fa-brands fa-whatsapp"></i></span><span>WhatsApp</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/vikram-gophane" target="_blank" rel="noopener noreferrer" class="social-pill linkedin">
-                        <span class="s-icon"><i class="fa-brands fa-linkedin-in"></i></span><span>LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/vickygophane" target="_blank" rel="noopener noreferrer" class="social-pill github">
-                        <span class="s-icon"><i class="fa-brands fa-github"></i></span><span>GitHub</span>
-                    </a>
-                    <a href="mailto:vikramgophane3@gmail.com" class="social-pill email">
-                        <span class="s-icon"><i class="fa-solid fa-envelope"></i></span><span>Email</span>
-                    </a>
+        <!-- Education & Key Strengths -->
+        <section id="education" class="section">
+            <div class="two-col">
+                <div class="liquid-glass info-card reveal">
+                    <div class="card-media compact">
+                        <img
+                            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85"
+                            alt="BFSI Analytics and QA Strategy"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="info-body">
+                        <h3>Key Strengths</h3>
+                        <ul class="clean-list">
+                            <li>Balanced coverage combining exploratory manual testing with repeatable Selenium Java regression automation.</li>
+                            <li>Strong BFSI and Health Insurance domain understanding across banking transactions, loans, policies, payments, and claims.</li>
+                            <li>Full-stack QA validation across UI, REST APIs, and SQL backend databases within Agile/Scrum teams.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="liquid-glass info-card reveal">
+                    <div class="card-media compact">
+                        <img
+                            src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1000&q=85"
+                            alt="University Library & MBA Education"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="info-body">
+                        <h3>Education</h3>
+                        <div style="font-size: 1.08rem; font-weight: 700;">Master of Business Administration (MBA)</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">Pune, Maharashtra, India</div>
+                        <div style="margin-top: 20px;">
+                            <div class="eyebrow" style="margin-bottom: 8px;">Methodologies</div>
+                            <div class="chip-row" style="margin-bottom: 0;">
+                                <span class="chip">Agile</span>
+                                <span class="chip">Scrum</span>
+                                <span class="chip">Kanban</span>
+                                <span class="chip">SDLC / STLC</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1038,7 +1214,7 @@
             });
         });
 
-        // 4. REAL DRAGGABLE IPHONE SLIDE-TO-OPEN (Works for both Projects & Hobbies)
+        // 4. REAL DRAGGABLE IPHONE SLIDE-TO-OPEN (Works for both Hobbies & Projects)
         document.querySelectorAll(".real-slider").forEach((slider) => {
             const thumb = slider.querySelector(".slider-thumb");
             const fill = slider.querySelector(".slider-fill");
