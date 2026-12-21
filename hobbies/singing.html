@@ -313,7 +313,8 @@
 
         .track-card.playing {
             border-color: var(--gold-border-strong);
-            background: var(--glass-bg-hover);
+            background: linear-gradient(145deg, rgba(212, 175, 106, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 28px rgba(212, 175, 106, 0.18), var(--glass-specular);
         }
 
         .track-top {
@@ -436,20 +437,9 @@
             transform: translateY(-1px);
         }
 
-        /* Optional Video Preview for Video Recordings */
-        .video-wrap {
-            position: relative;
-            width: 100%;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: #0a0a0c;
-        }
-        .video-wrap video {
-            width: 100%;
-            max-height: 240px;
-            display: block;
-            object-fit: cover;
+        /* Keep video elements hidden so every file uses the unified audio UI */
+        .video-wrap, video {
+            display: none !important;
         }
 
         /* ColorOS-Style Glowing Fluid Progress Line */
@@ -467,6 +457,7 @@
             background: rgba(255, 255, 255, 0.1);
             cursor: pointer;
             overflow: visible;
+            touch-action: none;
         }
 
         .progress-fill {
@@ -484,9 +475,9 @@
             );
             background-size: 240% 100%;
             transition: box-shadow 0.3s ease;
+            will-change: width;
         }
 
-        /* Diffused ambient bloom strictly under the progress line */
         .progress-fill::before {
             content: "";
             position: absolute;
@@ -500,7 +491,6 @@
             z-index: -1;
         }
 
-        /* Luminous glowing orb at the tip of the progress line */
         .progress-fill::after {
             content: "";
             position: absolute;
@@ -545,6 +535,7 @@
             font-family: "JetBrains Mono", monospace;
             font-size: 0.72rem;
             color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
         }
 
         /* Footer */
@@ -633,15 +624,47 @@
         let cards = [];
         let activeMedia = null;
         let activeCard = null;
+        let activeUi = null;
+        let rafId = null;
 
         function formatTime(sec) {
-            if (!sec || isNaN(sec)) return "0:00";
+            if (!Number.isFinite(sec) || sec < 0) return "--:--";
             const m = Math.floor(sec / 60);
             const s = Math.floor(sec % 60);
             return `${m}:${s < 10 ? "0" : ""}${s}`;
         }
 
+        function stopRaf() {
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        }
+
+        function updateCardTimers(mediaEl, ui) {
+            if (!mediaEl || !ui) return;
+            const cur = Number.isFinite(mediaEl.currentTime) ? mediaEl.currentTime : 0;
+            const dur = Number.isFinite(mediaEl.duration) && mediaEl.duration > 0 ? mediaEl.duration : 0;
+
+            ui.curTimeEl.textContent = formatTime(cur);
+            ui.durTimeEl.textContent = dur > 0 ? formatTime(dur) : "--:--";
+            ui.progressFill.style.width = `${dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0}%`;
+        }
+
+        function startRaf() {
+            stopRaf();
+            const tick = () => {
+                if (!activeMedia || !activeUi) return;
+                updateCardTimers(activeMedia, activeUi);
+                if (!activeMedia.paused && !activeMedia.ended) {
+                    rafId = requestAnimationFrame(tick);
+                }
+            };
+            rafId = requestAnimationFrame(tick);
+        }
+
         function stopActiveMedia() {
+            stopRaf();
             if (activeMedia) {
                 activeMedia.pause();
             }
@@ -652,6 +675,7 @@
             }
             activeMedia = null;
             activeCard = null;
+            activeUi = null;
         }
 
         // Live Search by File/Recording Name
@@ -741,13 +765,7 @@
                             </div>
                         </div>
 
-                        ${!isAudio ? `
-                            <div class="video-wrap">
-                                <video preload="metadata" playsinline src="${mediaUrl}"></video>
-                            </div>
-                        ` : `
-                            <audio preload="metadata" src="${mediaUrl}"></audio>
-                        `}
+                        <audio preload="metadata" src="${mediaUrl}"></audio>
 
                         <div class="player-controls">
                             <div class="progress-track">
@@ -760,61 +778,81 @@
                         </div>
                     `;
 
-                    const mediaEl = card.querySelector(isAudio ? "audio" : "video");
+                    const mediaEl = card.querySelector("audio");
                     const playBtn = card.querySelector(".play-btn");
                     const playIcon = playBtn.querySelector("i");
                     const progressTrack = card.querySelector(".progress-track");
-                    const progressFill = card.querySelector(".progress-fill");
-                    const curTimeEl = card.querySelector(".cur-time");
-                    const durTimeEl = card.querySelector(".dur-time");
+                    const ui = {
+                        progressFill: card.querySelector(".progress-fill"),
+                        curTimeEl: card.querySelector(".cur-time"),
+                        durTimeEl: card.querySelector(".dur-time")
+                    };
 
-                    mediaEl.addEventListener("loadedmetadata", () => {
-                        durTimeEl.textContent = formatTime(mediaEl.duration);
-                    });
+                    const refreshTimers = () => updateCardTimers(mediaEl, ui);
 
-                    mediaEl.addEventListener("timeupdate", () => {
-                        const pct = mediaEl.duration ? (mediaEl.currentTime / mediaEl.duration) * 100 : 0;
-                        progressFill.style.width = `${pct}%`;
-                        curTimeEl.textContent = formatTime(mediaEl.currentTime);
-                    });
+                    mediaEl.addEventListener("loadedmetadata", refreshTimers);
+                    mediaEl.addEventListener("durationchange", refreshTimers);
+                    mediaEl.addEventListener("canplay", refreshTimers);
+                    mediaEl.addEventListener("timeupdate", refreshTimers);
 
-                    mediaEl.addEventListener("ended", () => {
-                        card.classList.remove("playing");
-                        playIcon.className = "fa-solid fa-play";
-                        progressFill.style.width = "0%";
-                        curTimeEl.textContent = "0:00";
+                    mediaEl.addEventListener("pause", () => {
                         if (activeMedia === mediaEl) {
-                            activeMedia = null;
-                            activeCard = null;
+                            stopRaf();
+                            card.classList.remove("playing");
+                            playIcon.className = "fa-solid fa-play";
                         }
                     });
 
-                    playBtn.addEventListener("click", () => {
+                    mediaEl.addEventListener("ended", () => {
+                        stopRaf();
+                        card.classList.remove("playing");
+                        playIcon.className = "fa-solid fa-play";
+                        ui.progressFill.style.width = "0%";
+                        ui.curTimeEl.textContent = "0:00";
+                        if (activeMedia === mediaEl) {
+                            activeMedia = null;
+                            activeCard = null;
+                            activeUi = null;
+                        }
+                    });
+
+                    playBtn.addEventListener("click", async () => {
                         if (mediaEl.paused) {
                             if (activeMedia && activeMedia !== mediaEl) {
                                 stopActiveMedia();
                             }
-                            mediaEl.play();
-                            card.classList.add("playing");
-                            playIcon.className = "fa-solid fa-pause";
                             activeMedia = mediaEl;
                             activeCard = card;
-                        } else {
-                            mediaEl.pause();
-                            card.classList.remove("playing");
-                            playIcon.className = "fa-solid fa-play";
-                            if (activeMedia === mediaEl) {
-                                activeMedia = null;
-                                activeCard = null;
+                            activeUi = ui;
+                            card.classList.add("playing");
+                            playIcon.className = "fa-solid fa-pause";
+                            try {
+                                await mediaEl.play();
+                                startRaf();
+                            } catch (err) {
+                                console.error("Playback failed:", err);
+                                stopActiveMedia();
                             }
+                        } else {
+                            stopActiveMedia();
                         }
                     });
 
-                    progressTrack.addEventListener("click", (e) => {
-                        if (!mediaEl.duration) return;
+                    const seek = (clientX) => {
+                        const dur = mediaEl.duration;
+                        if (!Number.isFinite(dur) || dur <= 0) return;
                         const rect = progressTrack.getBoundingClientRect();
-                        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                        mediaEl.currentTime = ratio * mediaEl.duration;
+                        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+                        mediaEl.currentTime = ratio * dur;
+                        refreshTimers();
+                    };
+
+                    progressTrack.addEventListener("pointerdown", (e) => {
+                        progressTrack.setPointerCapture(e.pointerId);
+                        seek(e.clientX);
+                    });
+                    progressTrack.addEventListener("pointermove", (e) => {
+                        if (progressTrack.hasPointerCapture(e.pointerId)) seek(e.clientX);
                     });
 
                     tracksGrid.appendChild(card);
