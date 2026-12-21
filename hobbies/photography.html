@@ -870,7 +870,6 @@
             }
         }
 
-        // Submit new comment
         commentForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             if (!activePhotoKey) return;
@@ -981,10 +980,11 @@
                 allItems.forEach((item, idx) => {
                     const imgUrl = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/q_auto,f_auto,w_900/v${item.version}/${item.public_id}.${item.format}`;
                     const fullUrl = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/q_auto,f_auto/v${item.version}/${item.public_id}.${item.format}`;
-                    const downloadUrl = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/l_text:Arial_42_bold:${encodedWm},co_rgb:ffffff,o_75,g_south_east,x_36,y_32/fl_attachment/v${item.version}/${item.public_id}.${item.format}`;
+                    const rawName = item.public_id.split("/").pop();
+                    // Full-quality watermarked JPG download (avoids .jxl)
+                    const downloadUrl = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/l_text:Arial_42_bold:${encodedWm},co_rgb:ffffff,o_75,g_south_east,x_36,y_32/f_jpg,q_100/fl_attachment:${rawName}-vicky-gophane/v${item.version}/${item.public_id}.jpg`;
 
                     const label = item.category === "portfolio" ? "Featured" : item.category;
-                    const rawName = item.public_id.split("/").pop();
                     const cleanTitle = rawName.replace(/[-_]/g, " ");
                     const photoKey = toSafeKey(item.public_id);
                     const voteStorageKey = `photo_vote_${photoKey}`;
@@ -995,7 +995,7 @@
                     card.dataset.category = item.category;
                     card.dataset.full = fullUrl;
                     card.dataset.download = downloadUrl;
-                    card.dataset.filename = `${rawName}-vicky-gophane.${item.format}`;
+                    card.dataset.filename = `${rawName}-vicky-gophane.jpg`;
                     card.dataset.title = cleanTitle;
                     card.dataset.meta = `${label} · Vikram Gophane`;
                     card.dataset.photoKey = photoKey;
@@ -1029,7 +1029,7 @@
                                 </button>
                                 <a
                                     href="${downloadUrl}"
-                                    download="${rawName}-vicky-gophane.${item.format}"
+                                    download="${rawName}-vicky-gophane.jpg"
                                     class="dl-btn"
                                     title="Download with watermark"
                                     aria-label="Download ${cleanTitle}"
