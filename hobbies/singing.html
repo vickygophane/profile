@@ -499,7 +499,7 @@
             font-variant-numeric: tabular-nums;
         }
 
-        /* Views, Like, Dislike Bar */
+        /* Views, Like, Dislike, Comment Bar */
         .stats-bar {
             display: flex;
             align-items: center;
@@ -507,6 +507,7 @@
             gap: 10px;
             padding-top: 12px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
         }
 
         .views-badge {
@@ -526,20 +527,20 @@
         .vote-group {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         .vote-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 13px;
+            padding: 6px 12px;
             border-radius: var(--pill);
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--text-secondary);
             font-family: "JetBrains Mono", monospace;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             cursor: pointer;
             font-variant-numeric: tabular-nums;
             transition: all 0.2s ease;
@@ -560,6 +561,158 @@
             border-color: rgba(255, 107, 107, 0.5);
             color: #ff9a9a;
             box-shadow: 0 0 14px rgba(255, 107, 107, 0.2);
+        }
+
+        /* Comments Modal */
+        .comment-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .comment-modal.open {
+            display: flex;
+            animation: modalIn 0.22s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .comment-box {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(18, 18, 22, 0.92);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), var(--glass-specular);
+            display: flex;
+            flex-direction: column;
+            max-height: 82vh;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .comment-header h3 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .comment-track-name {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            text-transform: capitalize;
+            margin-top: 2px;
+        }
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .modal-close:hover {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #000000;
+            border-color: var(--gold-bright);
+        }
+
+        .comments-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-right: 4px;
+            min-height: 120px;
+            max-height: 320px;
+        }
+
+        .comment-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 10px 13px;
+            font-size: 0.84rem;
+        }
+        .comment-author {
+            font-weight: 700;
+            color: var(--gold-bright);
+            font-size: 0.76rem;
+            margin-bottom: 2px;
+        }
+        .comment-text {
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+        .comment-empty {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            text-align: center;
+            padding: 28px 0;
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-primary);
+            font-size: 0.84rem;
+            outline: none;
+            resize: none;
+        }
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: var(--gold-border-strong);
+        }
+        .comment-submit {
+            align-self: flex-end;
+            padding: 8px 18px;
+            border-radius: var(--pill);
+            border: none;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #000000;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(212, 175, 106, 0.35);
+            transition: transform 0.2s ease;
+        }
+        .comment-submit:hover {
+            transform: translateY(-1px);
         }
 
         footer {
@@ -632,6 +785,27 @@
         </footer>
     </main>
 
+    <!-- Comments Modal -->
+    <div class="comment-modal" id="commentModal" aria-hidden="true">
+        <div class="comment-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="comment-header">
+                <div>
+                    <h3 id="modalTitle"><i class="fa-regular fa-comment-dots"></i> Comments (<span id="modalCommentCount">0</span>)</h3>
+                    <div class="comment-track-name" id="modalTrackName"></div>
+                </div>
+                <button class="modal-close" id="modalClose" aria-label="Close comments">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="comments-list" id="commentsList"></div>
+            <form class="comment-form" id="commentForm">
+                <input type="text" id="commentAuthor" placeholder="Your name (optional)" maxlength="40">
+                <textarea id="commentInput" rows="2" placeholder="Write a comment..." maxlength="300" required></textarea>
+                <button type="submit" class="comment-submit">Post Comment</button>
+            </form>
+        </div>
+    </div>
+
     <script>
         const CLOUD_NAME = "z4wasqzi";
         const CLOUDINARY_TAG = "singing";
@@ -641,8 +815,19 @@
         const statusEl = document.getElementById("status");
         const searchInput = document.getElementById("searchInput");
 
+        const commentModal = document.getElementById("commentModal");
+        const modalClose = document.getElementById("modalClose");
+        const modalCommentCount = document.getElementById("modalCommentCount");
+        const modalTrackName = document.getElementById("modalTrackName");
+        const commentsList = document.getElementById("commentsList");
+        const commentForm = document.getElementById("commentForm");
+        const commentAuthor = document.getElementById("commentAuthor");
+        const commentInput = document.getElementById("commentInput");
+
         let cards = [];
         let cardMap = {};
+        let trackDataCache = {};
+        let activeCommentKey = null;
         let activeMedia = null;
         let activeCard = null;
         let activeUi = null;
@@ -657,6 +842,14 @@
             if (num >= 1000000) return `${(num / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
             if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, "")}K`;
             return String(num);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         function formatTime(sec) {
@@ -708,17 +901,69 @@
             activeUi = null;
         }
 
-        // ---- Firebase REST Helpers ----
+        // ---- Firebase REST Helpers (Views, Likes, Dislikes, Comments) ----
         function renderStats(trackKey, data) {
+            trackDataCache[trackKey] = data || {};
             const card = cardMap[trackKey];
             if (!card) return;
             const v = data?.views || 0;
             const l = data?.likes || 0;
             const d = data?.dislikes || 0;
+            const c = data?.comments ? Object.keys(data.comments).length : 0;
+
             card.querySelector(".views-count").textContent = formatCount(v);
             card.querySelector(".likes-count").textContent = formatCount(l);
             card.querySelector(".dislikes-count").textContent = formatCount(d);
+            card.querySelector(".comments-count").textContent = formatCount(c);
+
+            if (activeCommentKey === trackKey && commentModal.classList.contains("open")) {
+                renderComments(trackKey);
+            }
         }
+
+        function renderComments(trackKey) {
+            const data = trackDataCache[trackKey] || {};
+            const rawComments = data.comments || {};
+            const entries = Object.values(rawComments).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+            modalCommentCount.textContent = String(entries.length);
+
+            if (entries.length === 0) {
+                commentsList.innerHTML = `<div class="comment-empty">No comments yet. Be the first!</div>`;
+                return;
+            }
+
+            commentsList.innerHTML = entries
+                .map((c) => `
+                    <div class="comment-item">
+                        <div class="comment-author">${escapeHtml(c.author || "Visitor")}</div>
+                        <div class="comment-text">${escapeHtml(c.text || "")}</div>
+                    </div>
+                `)
+                .join("");
+        }
+
+        function openComments(trackKey, title) {
+            activeCommentKey = trackKey;
+            modalTrackName.textContent = title;
+            renderComments(trackKey);
+            commentModal.classList.add("open");
+            commentModal.setAttribute("aria-hidden", "false");
+            setTimeout(() => commentInput.focus(), 100);
+        }
+
+        function closeComments() {
+            commentModal.classList.remove("open");
+            commentModal.setAttribute("aria-hidden", "true");
+            activeCommentKey = null;
+        }
+
+        modalClose.addEventListener("click", closeComments);
+        commentModal.addEventListener("click", (e) => {
+            if (e.target === commentModal) closeComments();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && commentModal.classList.contains("open")) closeComments();
+        });
 
         async function fetchAllStats() {
             try {
@@ -758,6 +1003,27 @@
                 console.error("Failed to save stat:", e);
             }
         }
+
+        commentForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!activeCommentKey) return;
+            const text = commentInput.value.trim();
+            if (!text) return;
+            const author = commentAuthor.value.trim() || "Visitor";
+            const payload = { author, text, ts: Date.now() };
+
+            commentInput.value = "";
+            try {
+                await fetch(`${FIREBASE_DB_URL}/tracks/${activeCommentKey}/comments.json`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                await fetchAllStats();
+            } catch (err) {
+                console.error("Failed to post comment:", err);
+            }
+        });
 
         // ---- Live Search ----
         searchInput.addEventListener("input", () => {
@@ -873,6 +1139,10 @@
                                     <i class="fa-solid fa-thumbs-down"></i>
                                     <span class="dislikes-count">0</span>
                                 </button>
+                                <button class="vote-btn comment-btn" aria-label="Comments for ${cleanTitle}">
+                                    <i class="fa-regular fa-comment"></i>
+                                    <span class="comments-count">0</span>
+                                </button>
                             </div>
                         </div>
                     `;
@@ -883,12 +1153,17 @@
                     const progressTrack = card.querySelector(".progress-track");
                     const likeBtn = card.querySelector(".like-btn");
                     const dislikeBtn = card.querySelector(".dislike-btn");
+                    const commentBtn = card.querySelector(".comment-btn");
 
                     const ui = {
                         progressFill: card.querySelector(".progress-fill"),
                         curTimeEl: card.querySelector(".cur-time"),
                         durTimeEl: card.querySelector(".dur-time")
                     };
+
+                    commentBtn.addEventListener("click", () => {
+                        openComments(trackKey, cleanTitle);
+                    });
 
                     let currentVote = localStorage.getItem(voteStorageKey) || "";
                     const syncVoteButtons = () => {
@@ -1071,4 +1346,3 @@
 
 </body>
 </html>
-```[cite: 2]
