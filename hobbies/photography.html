@@ -421,6 +421,7 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
+            cursor: pointer;
             transition: all 0.2s ease;
         }
         .dl-btn:hover {
@@ -504,6 +505,7 @@
             text-decoration: none;
             font-size: 0.82rem;
             font-weight: 700;
+            cursor: pointer;
             box-shadow: 0 8px 24px rgba(212, 175, 106, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -794,6 +796,67 @@
             return cards.filter((c) => !c.classList.contains("hidden"));
         }
 
+        // ---- Client-side Canvas Watermarked .JPG Download ----
+        async function downloadWatermarkedJpg(fullUrl, filename) {
+            try {
+                const res = await fetch(fullUrl);
+                const blob = await res.blob();
+                const blobUrl = URL.createObjectURL(blob);
+
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                await new Promise((resolve, reject) => {
+                    img.onload = resolve;
+                    img.onerror = reject;
+                    img.src = blobUrl;
+                });
+
+                const canvas = document.createElement("canvas");
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                const ctx = canvas.getContext("2d");
+
+                ctx.drawImage(img, 0, 0);
+
+                const fontSize = Math.max(24, Math.round(canvas.width * 0.035));
+                ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+                ctx.textAlign = "right";
+                ctx.textBaseline = "bottom";
+
+                const padX = Math.round(canvas.width * 0.03);
+                const padY = Math.round(canvas.height * 0.03);
+
+                ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+                ctx.shadowBlur = Math.round(fontSize * 0.35);
+                ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+                ctx.fillText(WATERMARK_TEXT, canvas.width - padX, canvas.height - padY);
+
+                URL.revokeObjectURL(blobUrl);
+
+                canvas.toBlob((jpgBlob) => {
+                    if (!jpgBlob) return;
+                    const dlUrl = URL.createObjectURL(jpgBlob);
+                    const a = document.createElement("a");
+                    a.href = dlUrl;
+                    a.download = filename.endsWith(".jpg") ? filename : `${filename}.jpg`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
+                }, "image/jpeg", 0.98);
+            } catch (err) {
+                console.error("Download failed:", err);
+                window.open(fullUrl, "_blank");
+            }
+        }
+
+        lbDownload.addEventListener("click", (e) => {
+            e.preventDefault();
+            const card = visibleCards()[currentIndex];
+            if (!card) return;
+            downloadWatermarkedJpg(card.dataset.full, card.dataset.filename);
+        });
+
         // ---- Firebase REST Helpers (Stored under /photos) ----
         function renderStats(photoKey, data) {
             photoDataCache[photoKey] = data || {};
@@ -902,7 +965,7 @@
             lbImg.src = card.dataset.full;
             lbTitle.textContent = card.dataset.title;
             lbMeta.textContent = card.dataset.meta;
-            lbDownload.href = card.dataset.download;
+            lbDownload.href = card.dataset.full;
             lbDownload.setAttribute("download", card.dataset.filename);
 
             renderComments(photoKey);
@@ -975,27 +1038,22 @@
                 allItems.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
                 statusEl.style.display = "none";
 
-                const encodedWm = encodeURIComponent(WATERMARK_TEXT);
-
                 allItems.forEach((item, idx) => {
                     const imgUrl = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/q_auto,f_auto,w_900/v${item.version}/${item.public_id}.${item.format}`;
                     const fullUrl = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/q_auto,f_auto/v${item.version}/${item.public_id}.${item.format}`;
                     const rawName = item.public_id.split("/").pop();
-                    // Full-quality watermarked JPG download (avoids .jxl)
-                    const downloadUrl = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/l_text:Arial_42_bold:${encodedWm},co_rgb:ffffff,o_75,g_south_east,x_36,y_32/f_jpg,q_100/fl_attachment:${rawName}-vicky-gophane/v${item.version}/${item.public_id}.jpg`;
-
                     const label = item.category === "portfolio" ? "Featured" : item.category;
                     const cleanTitle = rawName.replace(/[-_]/g, " ");
                     const photoKey = toSafeKey(item.public_id);
                     const voteStorageKey = `photo_vote_${photoKey}`;
+                    const downloadName = `${rawName}-vicky-gophane.jpg`;
 
                     const card = document.createElement("article");
                     card.className = "photo-card";
                     card.style.animationDelay = `${Math.min(idx * 0.08, 0.48)}s`;
                     card.dataset.category = item.category;
                     card.dataset.full = fullUrl;
-                    card.dataset.download = downloadUrl;
-                    card.dataset.filename = `${rawName}-vicky-gophane.jpg`;
+                    card.dataset.filename = downloadName;
                     card.dataset.title = cleanTitle;
                     card.dataset.meta = `${label} · Vikram Gophane`;
                     card.dataset.photoKey = photoKey;
@@ -1028,8 +1086,8 @@
                                     <span class="comments-count">0</span>
                                 </button>
                                 <a
-                                    href="${downloadUrl}"
-                                    download="${rawName}-vicky-gophane.jpg"
+                                    href="${fullUrl}"
+                                    download="${downloadName}"
                                     class="dl-btn"
                                     title="Download with watermark"
                                     aria-label="Download ${cleanTitle}"
@@ -1044,6 +1102,7 @@
                     const likeBtn = card.querySelector(".like-btn");
                     const dislikeBtn = card.querySelector(".dislike-btn");
                     const commentBtn = card.querySelector(".comment-btn");
+                    const dlBtn = card.querySelector(".dl-btn");
 
                     mediaEl.addEventListener("click", () => {
                         openLightbox(visibleCards().indexOf(card));
@@ -1053,6 +1112,12 @@
                         e.stopPropagation();
                         openLightbox(visibleCards().indexOf(card));
                         setTimeout(() => commentInput.focus(), 120);
+                    });
+
+                    dlBtn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        downloadWatermarkedJpg(fullUrl, downloadName);
                     });
 
                     let currentVote = localStorage.getItem(voteStorageKey) || "";
