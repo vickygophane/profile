@@ -171,7 +171,7 @@
         }
 
         .hero {
-            padding: 58px 0 42px;
+            padding: 58px 0 34px;
             text-align: center;
         }
 
@@ -207,7 +207,7 @@
         .subtitle {
             color: var(--text-secondary);
             max-width: 620px;
-            margin: 0 auto 30px;
+            margin: 0 auto 28px;
             font-size: 0.98rem;
         }
 
@@ -246,17 +246,51 @@
             box-shadow: 0 6px 18px rgba(212, 175, 106, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
         }
 
-        .gallery-wrap { padding: 20px 0 80px; }
+        .sections-wrap { padding: 14px 0 80px; display: flex; flex-direction: column; gap: 56px; }
 
-        .gallery {
-            columns: 3 280px;
-            column-gap: 18px;
+        .playlist-section.hidden { display: none; }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-kicker {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 3vw, 2.1rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+        }
+
+        .section-sub {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            align-items: start;
         }
 
         .playlist-card {
             position: relative;
-            break-inside: avoid;
-            margin-bottom: 18px;
             border-radius: 22px;
             overflow: hidden;
             background: rgba(255, 255, 255, 0.04);
@@ -264,22 +298,13 @@
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.14);
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
                         border-color 0.32s ease,
                         box-shadow 0.32s ease;
         }
 
-        @keyframes fadeUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .playlist-card.hidden { display: none; }
-
         .playlist-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--gold-border-strong);
             box-shadow: 0 26px 56px rgba(0, 0, 0, 0.85), 0 0 24px rgba(212, 175, 106, 0.15);
         }
@@ -288,7 +313,7 @@
             position: relative;
             cursor: pointer;
             overflow: hidden;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 16 / 9;
         }
 
         .card-media img {
@@ -304,7 +329,7 @@
         .card-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, transparent 42%, rgba(0, 0, 0, 0.9) 100%);
+            background: linear-gradient(180deg, transparent 36%, rgba(0, 0, 0, 0.92) 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
@@ -321,7 +346,7 @@
         }
 
         .card-title {
-            font-size: 1.02rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: #ffffff;
         }
@@ -347,6 +372,21 @@
             font-family: "JetBrains Mono", monospace;
             font-size: 0.7rem;
             font-weight: 600;
+        }
+
+        .embed-card {
+            border-radius: 22px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        .embed-card iframe {
+            width: 100% !important;
+            max-width: 100% !important;
+            display: block;
+            border-radius: 14px;
         }
 
         .stats-bar {
@@ -428,7 +468,7 @@
             border-color: var(--gold-bright);
         }
 
-        /* Lightbox Player + Comments (Matches Photography) */
+        /* Lightbox Player + Comments */
         .lightbox {
             position: fixed;
             inset: 0;
@@ -462,7 +502,8 @@
         }
 
         .lb-player-wrap iframe {
-            width: 100%;
+            width: 100% !important;
+            max-width: 100% !important;
             height: 450px;
             border: 0;
             border-radius: 14px;
@@ -614,6 +655,7 @@
         }
 
         @media (max-width: 820px) {
+            .section-grid { grid-template-columns: 1fr; }
             .lb-layout { grid-template-columns: 1fr; padding-top: 40px; }
             .lb-player-wrap iframe { height: 360px; }
             .lb-prev { left: 10px; }
@@ -651,21 +693,18 @@
             <div class="eyebrow">Apple Music Rotation · 2026</div>
             <h1>Music Playlist</h1>
             <p class="subtitle">
-                My curated Apple Music playlists across Hindi, Punjabi, acoustic, and late-night mixes. Open any card to listen and leave a note.
+                Three dedicated sections for KK, Nadeem-Shravan, and Latest tracks on Apple Music — play directly in the embed or open the full player modal.
             </p>
 
             <div class="filters">
                 <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="hindi">Hindi</button>
-                <button class="filter-btn" data-filter="punjabi">Punjabi</button>
-                <button class="filter-btn" data-filter="acoustic">Acoustic</button>
-                <button class="filter-btn" data-filter="night">Late Night</button>
+                <button class="filter-btn" data-filter="kk">KK</button>
+                <button class="filter-btn" data-filter="nadeem-shravan">Nadeem-Shravan</button>
+                <button class="filter-btn" data-filter="latest">Latest</button>
             </div>
         </section>
 
-        <section class="gallery-wrap">
-            <div class="gallery" id="playlistGrid"></div>
-        </section>
+        <section class="sections-wrap" id="sectionsWrap"></section>
 
         <footer>
             <span>© 2026 Vikram Gophane · Music Playlist</span>
@@ -679,12 +718,7 @@
         <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="lb-layout">
             <div class="lb-player-wrap">
-                <iframe
-                    id="lbPlayer"
-                    allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-                    sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-                    title="Apple Music Playlist Player"
-                ></iframe>
+                <div id="lbPlayerHost"></div>
                 <div class="lb-caption" id="lbTitle"></div>
                 <div class="lb-sub" id="lbMeta"></div>
                 <div class="lb-note">
@@ -708,53 +742,42 @@
     </div>
 
     <script>
-        // Replace embedUrl / appleUrl values with your real Apple Music playlist links.
-        // Example embed format: https://embed.music.apple.com/in/playlist/<slug>/pl.u-<id>
-        const PLAYLISTS = [
+        const PLAYLIST_SECTIONS = [
             {
-                key: "hindi_soul",
-                title: "Hindi Soul & Melodies",
-                category: "hindi",
-                subtitle: "Apple Music · Curated Queue",
+                key: "kk",
+                num: "01",
+                title: "KK",
+                subtitle: "Timeless soulful vocals & evergreen Bollywood emotions.",
                 cover: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=85",
-                embedUrl: "https://embed.music.apple.com/in/playlist/bollywood-hits/pl.u-leyl0JYtM4m6x",
-                appleUrl: "https://music.apple.com/"
+                embedSrc: "https://embed.music.apple.com/in/playlist/kk/pl.u-WabZvAATRZ2aE05",
+                appleUrl: "https://music.apple.com/in/playlist/kk/pl.u-WabZvAATRZ2aE05"
             },
             {
-                key: "punjabi_drive",
-                title: "Punjabi Road Trip",
-                category: "punjabi",
-                subtitle: "Apple Music · High Energy",
-                cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=85",
-                embedUrl: "https://embed.music.apple.com/in/playlist/punjabi-hits/pl.u-76oNkZ3tR8v9m",
-                appleUrl: "https://music.apple.com/"
-            },
-            {
-                key: "acoustic_sessions",
-                title: "Acoustic & Unplugged",
-                category: "acoustic",
-                subtitle: "Apple Music · Warm Vocals",
+                key: "nadeem-shravan",
+                num: "02",
+                title: "Nadeem-Shravan",
+                subtitle: "Classic 90s orchestration, romance, and lush melodies.",
                 cover: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1200&q=85",
-                embedUrl: "https://embed.music.apple.com/in/playlist/acoustic-chill/pl.u-9N9Lv35tZ1a2b",
-                appleUrl: "https://music.apple.com/"
+                embedSrc: "https://embed.music.apple.com/in/playlist/nadeem-shravan/pl.u-GgA5kAghxyB4VGr",
+                appleUrl: "https://music.apple.com/in/playlist/nadeem-shravan/pl.u-GgA5kAghxyB4VGr"
             },
             {
-                key: "late_night_focus",
-                title: "Late Night & Rain",
-                category: "night",
-                subtitle: "Apple Music · Lo-Fi & Ambient",
-                cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85",
-                embedUrl: "https://embed.music.apple.com/in/playlist/late-night-lofi/pl.u-V9D7m8LtK3c4d",
-                appleUrl: "https://music.apple.com/"
+                key: "latest",
+                num: "03",
+                title: "Latest",
+                subtitle: "Freshly added tracks in current rotation.",
+                cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=85",
+                embedSrc: "https://embed.music.apple.com/in/playlist/latest/pl.u-NpXmzlkFLbKolr0",
+                appleUrl: "https://music.apple.com/in/playlist/latest/pl.u-NpXmzlkFLbKolr0"
             }
         ];
 
         const FIREBASE_DB_URL = "https://vikram-singing-default-rtdb.firebaseio.com";
 
-        const grid = document.getElementById("playlistGrid");
+        const sectionsWrap = document.getElementById("sectionsWrap");
         const filterBtns = document.querySelectorAll(".filter-btn");
         const lightbox = document.getElementById("lightbox");
-        const lbPlayer = document.getElementById("lbPlayer");
+        const lbPlayerHost = document.getElementById("lbPlayerHost");
         const lbTitle = document.getElementById("lbTitle");
         const lbMeta = document.getElementById("lbMeta");
         const lbExternal = document.getElementById("lbExternal");
@@ -764,12 +787,23 @@
         const commentAuthor = document.getElementById("commentAuthor");
         const commentInput = document.getElementById("commentInput");
 
-        let cards = [];
+        let sectionEls = [];
         let cardMap = {};
         let statsCache = {};
         let currentIndex = 0;
         let activeKey = null;
         const viewedThisSession = new Set();
+
+        function createAppleEmbedIframe(embedSrc, height = 450) {
+            const iframe = document.createElement("iframe");
+            iframe.setAttribute("allow", "autoplay *; encrypted-media *; fullscreen *; clipboard-write");
+            iframe.setAttribute("frameborder", "0");
+            iframe.setAttribute("height", String(height));
+            iframe.setAttribute("sandbox", "allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation");
+            iframe.style.cssText = "width:100%;max-width:660px;overflow:hidden;border-radius:10px;";
+            iframe.src = embedSrc;
+            return iframe;
+        }
 
         function formatCount(n) {
             const num = Number(n) || 0;
@@ -786,8 +820,8 @@
                 .replace(/"/g, "&quot;");
         }
 
-        function visibleCards() {
-            return cards.filter((c) => !c.classList.contains("hidden"));
+        function visibleSections() {
+            return sectionEls.filter((s) => !s.classList.contains("hidden"));
         }
 
         function renderStats(key, data) {
@@ -830,7 +864,7 @@
                 const res = await fetch(`${FIREBASE_DB_URL}/playlists.json`);
                 if (!res.ok) return;
                 const all = (await res.json()) || {};
-                PLAYLISTS.forEach((pl) => renderStats(pl.key, all[pl.key] || {}));
+                PLAYLIST_SECTIONS.forEach((pl) => renderStats(pl.key, all[pl.key] || {}));
             } catch (e) {
                 // Keep page functional if offline or blocked
             }
@@ -881,17 +915,18 @@
         });
 
         function openLightbox(index) {
-            const list = visibleCards();
+            const list = visibleSections();
             if (!list.length) return;
             currentIndex = (index + list.length) % list.length;
-            const card = list[currentIndex];
-            const pl = PLAYLISTS.find((item) => item.key === card.dataset.key);
+            const sec = list[currentIndex];
+            const pl = PLAYLIST_SECTIONS.find((item) => item.key === sec.dataset.key);
             if (!pl) return;
 
             activeKey = pl.key;
-            lbPlayer.src = pl.embedUrl;
+            lbPlayerHost.innerHTML = "";
+            lbPlayerHost.appendChild(createAppleEmbedIframe(pl.embedSrc, 450));
             lbTitle.textContent = pl.title;
-            lbMeta.textContent = `${pl.category.toUpperCase()} · ${pl.subtitle}`;
+            lbMeta.textContent = `SECTION ${pl.num} · APPLE MUSIC`;
             lbExternal.href = pl.appleUrl;
 
             renderComments(pl.key);
@@ -907,7 +942,7 @@
         function closeLightbox() {
             lightbox.classList.remove("open");
             lightbox.setAttribute("aria-hidden", "true");
-            lbPlayer.src = "";
+            lbPlayerHost.innerHTML = "";
             activeKey = null;
         }
 
@@ -916,56 +951,73 @@
                 filterBtns.forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
                 const filter = btn.dataset.filter;
-                cards.forEach((card) => {
-                    const show = filter === "all" || card.dataset.category === filter;
-                    card.classList.toggle("hidden", !show);
+                sectionEls.forEach((sec) => {
+                    const show = filter === "all" || sec.dataset.key === filter;
+                    sec.classList.toggle("hidden", !show);
                 });
             });
         });
 
-        function renderPlaylists() {
-            PLAYLISTS.forEach((pl, idx) => {
+        function renderSections() {
+            PLAYLIST_SECTIONS.forEach((pl, idx) => {
                 const voteStorageKey = `playlist_vote_${pl.key}`;
-                const card = document.createElement("article");
-                card.className = "playlist-card";
-                card.style.animationDelay = `${Math.min(idx * 0.08, 0.4)}s`;
-                card.dataset.key = pl.key;
-                card.dataset.category = pl.category;
+                const sec = document.createElement("div");
+                sec.className = "playlist-section";
+                sec.dataset.key = pl.key;
 
-                card.innerHTML = `
-                    <div class="card-media">
-                        <img src="${pl.cover}" alt="${escapeHtml(pl.title)}" loading="lazy">
-                        <span class="play-pill"><i class="fa-solid fa-play"></i> Play</span>
-                        <div class="card-overlay">
-                            <span class="card-cat">${escapeHtml(pl.category)}</span>
-                            <div class="card-title">${escapeHtml(pl.title)}</div>
-                            <div class="card-meta">${escapeHtml(pl.subtitle)}</div>
+                sec.innerHTML = `
+                    <div class="section-head">
+                        <div>
+                            <div class="section-kicker">Section ${pl.num}</div>
+                            <h2 class="section-title">${escapeHtml(pl.title)}</h2>
+                            <p class="section-sub">${escapeHtml(pl.subtitle)}</p>
                         </div>
+                        <a href="${pl.appleUrl}" target="_blank" rel="noopener noreferrer" class="am-btn">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in Apple Music
+                        </a>
                     </div>
-                    <div class="stats-bar">
-                        <span class="views-badge" title="Total plays">
-                            <i class="fa-solid fa-headphones"></i>
-                            <span class="views-count">0</span>
-                        </span>
-                        <div class="card-actions">
-                            <button class="vote-btn like-btn" aria-label="Like ${escapeHtml(pl.title)}">
-                                <i class="fa-solid fa-thumbs-up"></i>
-                                <span class="likes-count">0</span>
-                            </button>
-                            <button class="vote-btn dislike-btn" aria-label="Dislike ${escapeHtml(pl.title)}">
-                                <i class="fa-solid fa-thumbs-down"></i>
-                                <span class="dislikes-count">0</span>
-                            </button>
-                            <button class="vote-btn comment-btn" aria-label="Comments for ${escapeHtml(pl.title)}">
-                                <i class="fa-regular fa-comment"></i>
-                                <span class="comments-count">0</span>
-                            </button>
-                            <a href="${pl.appleUrl}" target="_blank" rel="noopener noreferrer" class="ext-btn" title="Open in Apple Music">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
+                    <div class="section-grid">
+                        <article class="playlist-card" style="animation-delay: ${Math.min(idx * 0.08, 0.3)}s;">
+                            <div class="card-media">
+                                <img src="${pl.cover}" alt="${escapeHtml(pl.title)}" loading="lazy">
+                                <span class="play-pill"><i class="fa-solid fa-expand"></i> Modal</span>
+                                <div class="card-overlay">
+                                    <span class="card-cat">Apple Music Playlist</span>
+                                    <div class="card-title">${escapeHtml(pl.title)}</div>
+                                    <div class="card-meta">${escapeHtml(pl.subtitle)}</div>
+                                </div>
+                            </div>
+                            <div class="stats-bar">
+                                <span class="views-badge" title="Total opens">
+                                    <i class="fa-solid fa-headphones"></i>
+                                    <span class="views-count">0</span>
+                                </span>
+                                <div class="card-actions">
+                                    <button class="vote-btn like-btn" aria-label="Like ${escapeHtml(pl.title)}">
+                                        <i class="fa-solid fa-thumbs-up"></i>
+                                        <span class="likes-count">0</span>
+                                    </button>
+                                    <button class="vote-btn dislike-btn" aria-label="Dislike ${escapeHtml(pl.title)}">
+                                        <i class="fa-solid fa-thumbs-down"></i>
+                                        <span class="dislikes-count">0</span>
+                                    </button>
+                                    <button class="vote-btn comment-btn" aria-label="Comments for ${escapeHtml(pl.title)}">
+                                        <i class="fa-regular fa-comment"></i>
+                                        <span class="comments-count">0</span>
+                                    </button>
+                                    <a href="${pl.appleUrl}" target="_blank" rel="noopener noreferrer" class="ext-btn" title="Open in Apple Music">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        <div class="embed-card"></div>
                     </div>
                 `;
+
+                const card = sec.querySelector(".playlist-card");
+                const embedCard = sec.querySelector(".embed-card");
+                embedCard.appendChild(createAppleEmbedIframe(pl.embedSrc, 450));
 
                 const mediaEl = card.querySelector(".card-media");
                 const likeBtn = card.querySelector(".like-btn");
@@ -973,12 +1025,12 @@
                 const commentBtn = card.querySelector(".comment-btn");
 
                 mediaEl.addEventListener("click", () => {
-                    openLightbox(visibleCards().indexOf(card));
+                    openLightbox(visibleSections().indexOf(sec));
                 });
 
                 commentBtn.addEventListener("click", (e) => {
                     e.stopPropagation();
-                    openLightbox(visibleCards().indexOf(card));
+                    openLightbox(visibleSections().indexOf(sec));
                     setTimeout(() => commentInput.focus(), 120);
                 });
 
@@ -1019,8 +1071,8 @@
                     syncVoteButtons();
                 });
 
-                grid.appendChild(card);
-                cards.push(card);
+                sectionsWrap.appendChild(sec);
+                sectionEls.push(sec);
                 cardMap[pl.key] = card;
             });
 
@@ -1091,7 +1143,7 @@
         }
         drawBg();
 
-        renderPlaylists();
+        renderSections();
     </script>
 
 </body>
