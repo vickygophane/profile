@@ -660,11 +660,23 @@
             padding: 10px 13px;
             font-size: 0.84rem;
         }
+        .comment-meta {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+            flex-wrap: wrap;
+        }
         .comment-author {
             font-weight: 700;
             color: var(--gold-bright);
-            font-size: 0.76rem;
-            margin-bottom: 2px;
+            font-size: 0.78rem;
+        }
+        .comment-time {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
         }
         .comment-text {
             color: var(--text-primary);
@@ -697,6 +709,11 @@
         .comment-form input:focus,
         .comment-form textarea:focus {
             border-color: var(--gold-border-strong);
+        }
+        .comment-error {
+            font-size: 0.76rem;
+            color: #ff9a9a;
+            min-height: 16px;
         }
         .comment-submit {
             align-self: flex-end;
@@ -799,8 +816,9 @@
             </div>
             <div class="comments-list" id="commentsList"></div>
             <form class="comment-form" id="commentForm">
-                <input type="text" id="commentAuthor" placeholder="Your name (optional)" maxlength="40">
+                <input type="text" id="commentAuthor" placeholder="Your name (required)" maxlength="40" required>
                 <textarea id="commentInput" rows="2" placeholder="Write a comment..." maxlength="300" required></textarea>
+                <div class="comment-error" id="commentError" role="alert"></div>
                 <button type="submit" class="comment-submit">Post Comment</button>
             </form>
         </div>
@@ -823,6 +841,7 @@
         const commentForm = document.getElementById("commentForm");
         const commentAuthor = document.getElementById("commentAuthor");
         const commentInput = document.getElementById("commentInput");
+        const commentError = document.getElementById("commentError");
 
         let cards = [];
         let cardMap = {};
@@ -842,6 +861,21 @@
             if (num >= 1000000) return `${(num / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
             if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, "")}K`;
             return String(num);
+        }
+
+        function formatCommentTime(ts) {
+            const n = Number(ts);
+            if (!Number.isFinite(n) || n <= 0) return "";
+            const d = new Date(n);
+            return d.toLocaleString("en-IN", {
+                timeZone: "Asia/Kolkata",
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            });
         }
 
         function escapeHtml(str) {
@@ -933,27 +967,35 @@
             }
 
             commentsList.innerHTML = entries
-                .map((c) => `
-                    <div class="comment-item">
-                        <div class="comment-author">${escapeHtml(c.author || "Visitor")}</div>
-                        <div class="comment-text">${escapeHtml(c.text || "")}</div>
-                    </div>
-                `)
+                .map((c) => {
+                    const timeLabel = formatCommentTime(c.ts);
+                    return `
+                        <div class="comment-item">
+                            <div class="comment-meta">
+                                <span class="comment-author">${escapeHtml(c.author || "Anonymous")}</span>
+                                ${timeLabel ? `<span class="comment-time">${escapeHtml(timeLabel)}</span>` : ""}
+                            </div>
+                            <div class="comment-text">${escapeHtml(c.text || "")}</div>
+                        </div>
+                    `;
+                })
                 .join("");
         }
 
         function openComments(trackKey, title) {
             activeCommentKey = trackKey;
             modalTrackName.textContent = title;
+            commentError.textContent = "";
             renderComments(trackKey);
             commentModal.classList.add("open");
             commentModal.setAttribute("aria-hidden", "false");
-            setTimeout(() => commentInput.focus(), 100);
+            setTimeout(() => commentAuthor.focus(), 100);
         }
 
         function closeComments() {
             commentModal.classList.remove("open");
             commentModal.setAttribute("aria-hidden", "true");
+            commentError.textContent = "";
             activeCommentKey = null;
         }
 
@@ -1007,12 +1049,24 @@
         commentForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             if (!activeCommentKey) return;
+            const author = commentAuthor.value.trim();
             const text = commentInput.value.trim();
-            if (!text) return;
-            const author = commentAuthor.value.trim() || "Visitor";
-            const payload = { author, text, ts: Date.now() };
 
+            if (!author) {
+                commentError.textContent = "Please enter your name before posting.";
+                commentAuthor.focus();
+                return;
+            }
+            if (!text) {
+                commentError.textContent = "Please write a comment before posting.";
+                commentInput.focus();
+                return;
+            }
+
+            commentError.textContent = "";
+            const payload = { author, text, ts: Date.now() };
             commentInput.value = "";
+
             try {
                 await fetch(`${FIREBASE_DB_URL}/tracks/${activeCommentKey}/comments.json`, {
                     method: "POST",
@@ -1022,6 +1076,7 @@
                 await fetchAllStats();
             } catch (err) {
                 console.error("Failed to post comment:", err);
+                commentError.textContent = "Could not post comment. Please try again.";
             }
         });
 
